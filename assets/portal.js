@@ -106,7 +106,6 @@ function drawNavigation() {
   $('#ddlCulture').setAttribute('aria-label', t('Ngôn ngữ', 'Language'));
   $('#ddlCulture').value = english ? 'en' : 'vi';
   $('#skip').textContent = t('Đến nội dung chính','Skip to content');
-  $('#site-notice').textContent = siteNotice();
   $('#address').textContent = t('Trụ sở: 59C Nguyễn Đình Chiểu, Phường Xuân Hòa, TP. Hồ Chí Minh',
     'Address: 59C Nguyễn Đình Chiểu, Xuân Hòa Ward, Ho Chi Minh City');
   $('#phone').textContent = t('Điện thoại: ', 'Telephone: ') + '028 7306 1976';
