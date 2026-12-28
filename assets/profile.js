@@ -148,7 +148,7 @@ const studentProfile = (() => {
 
   function render() {
     return `<div id="student-profile" tabindex="-1" aria-labelledby="page-title">
-      ${updated ? `<p role="status" class="alert alert-success">${t('Đã cập nhật hồ sơ mẫu trong trang này.', 'Demo profile updated on this page.')}</p>` : ''}
+      ${updated ? `<p role="status" class="alert alert-success">${t('Đã cập nhật thông tin cá nhân trên trang này.', 'Personal information updated on this page.')}</p>` : ''}
       ${draft ? editor() : details()}
     </div>`;
   }

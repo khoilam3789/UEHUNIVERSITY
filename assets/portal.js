@@ -65,9 +65,10 @@ function menuLink(id, name) {
 
 function drawNavigation() {
   const maskedId = demoAccount.maskedId;
-  const profileName = currentRoute() === 'thong-tin-ca-nhan' && studentProfile.accountName;
-  const accountName = profileName || (maskedId ? 'Demo · ' + maskedId : t('Khách', 'Guest'));
-  const loginAction = maskedId ? t('Thoát', 'Sign out') : t('Đăng nhập demo', 'Demo sign-in');
+  const isProfile = currentRoute() === 'thong-tin-ca-nhan';
+  const accountName = isProfile ? studentProfile.accountName : (maskedId ? 'Demo · ' + maskedId : t('Khách', 'Guest'));
+  const signIn = isProfile ? t('Đăng nhập', 'Sign in') : t('Đăng nhập demo', 'Demo sign-in');
+  const loginAction = maskedId ? t('Thoát', 'Sign out') : signIn;
   const topLinks = [
     ['thong-bao', 'Trang chủ', 'Home'],
     ['chuong-trinh', 'Ngành - Chương trình đào tạo', 'Majors and study programmes'],
@@ -195,10 +196,9 @@ function drawPage(navigate = false) {
   const home = route === 'thong-bao';
   let content;
   if (profile) {
-    const label = t('Hồ sơ mẫu', 'Demo profile');
     const title = t('Thông tin sinh viên', 'Student information');
-    $('#page-title').innerHTML = `<span class="profile-demo-label">${label}</span>${title}`;
-    document.title = `${title} · ${label}`;
+    $('#page-title').textContent = title;
+    document.title = title;
     content = studentProfile.render();
   } else if (home) {
     $('#page-title').textContent = t('Thông báo chung', 'Announcements');
