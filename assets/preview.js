@@ -43,7 +43,7 @@ function renderPreview(en) {
 
         <a class="ap-enter" href="index.html${en ? '?lang=en' : ''}">${t('Xem cổng thông tin', 'View student portal')}</a>
 
-        <p class="ap-divider">${t('Các hình thức đăng nhập khác', 'Other sign-in options')}</p>
+        <p class="ap-divider">${t('Hình thức đăng nhập không khả dụng', 'Unavailable sign-in options')}</p>
         <div class="ap-method ap-email">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2" y="5" width="20" height="14" rx="2"/>
@@ -58,7 +58,6 @@ function renderPreview(en) {
           </svg>
           ${t('Đăng nhập bằng MS Teams', 'Sign in with MS Teams')}
         </div>
-        <p class="ap-footnote">${t('Trang này không hỗ trợ đăng nhập qua email hoặc MS Teams.', 'Email and MS Teams sign-in are unavailable on this site.')}</p>
           </div>
         </div>
       </div>

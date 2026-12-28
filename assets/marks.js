@@ -104,13 +104,15 @@ function marksPage() {
       <span>${t('Xem điểm theo CTĐT', 'Results by programme')}</span></label>
   </div>
   <hr class="hr-5"><div class="clearfix"></div>
-  <div id="grade-key" class="smallTxt config-alert container-fluid">
+  <div id="results" aria-live="polite"></div>
+  <details id="grade-key" class="smallTxt">
+    <summary>${t('Ký hiệu điểm', 'Grade key')}</summary>
+    <p>${statusIcon(true)} ${statusText(true)} &nbsp; ${statusIcon(false)} ${statusText(false)}</p>
     <table class="table table-hover table-bordered">
-      <thead><tr><th>${t('Ý nghĩa - Tên điểm', 'Description')}</th><th>${t('Điểm chữ', 'Letter grade')}</th><th>${t('Ghi chú', 'Notes')}</th></tr></thead>
-      <tbody>${gradeKey.map(([vi, en, key]) => `<tr><td>${t(vi,en)}</td><td class="text-center">${key}</td><td></td></tr>`).join('')}</tbody>
+      <thead><tr><th>${t('Ý nghĩa - Tên điểm', 'Description')}</th><th>${t('Điểm chữ', 'Letter grade')}</th></tr></thead>
+      <tbody>${gradeKey.map(([vi, en, key]) => `<tr><td>${t(vi,en)}</td><td class="text-center">${key}</td></tr>`).join('')}</tbody>
     </table>
-  </div>
-  <div id="results" aria-live="polite"></div>`;
+  </details>`;
 }
 
 function statusText(passed) {
@@ -139,7 +141,7 @@ function semesterSummary(items, cumulative, field) {
       - ${t('ĐVHT Đạt Học Kỳ', 'Credits earned this term')}: ${earned(items)}<br>
       - ${t('Điểm TB Học Kỳ', 'Term average')}: ${average(items)}<br>
       - ${t('Điểm Rèn Luyện HK', 'Conduct score')}: —
-    </td><td colspan="5">
+    </td><td colspan="4">
       - ${t('Tổng số ĐVHT Tlũy/Số ĐK', 'Credits earned / registered')}: ${earned(cumulative)}/${credits(cumulative)}<br>
       - ${t('Điểm TB chung', 'Overall average')}: ${average(cumulative)}
     </td><td class="hidden-print"></td></tr>`;
@@ -152,11 +154,11 @@ function studentRows(visible) {
     const courses = s.courses.map(getCourse);
     accumulated.push(...courses);
     if (!visible.includes(s)) return '';
-    return `<tr class="term-row"><td colspan="8">${t('Năm học', 'Year')}: ${s.year} - ${t('Học kỳ', 'Term')}: ${s.term}</td><td class="hidden-print"></td></tr>
+    return `<tr class="term-row"><td colspan="7">${t('Năm học', 'Year')}: ${s.year} - ${t('Học kỳ', 'Term')}: ${s.term}</td><td class="hidden-print"></td></tr>
       ${courses.map((c, i) => `<tr class="course-row">
         <td>${i + 1}</td><td>${c.code}</td><td>${c.name}</td><td>${c.credits}</td>
         <td>${score(c[field])}</td><td>${c.letter}</td><td>${statusIcon(c.passed)}</td>
-        <td></td>${rowDetail(c)}</tr>`).join('')}
+        ${rowDetail(c)}</tr>`).join('')}
       ${semesterSummary(courses, accumulated, field)}`;
   }).join('');
 }
@@ -180,14 +182,9 @@ function renderResults() {
     ? `<tr>${[...main, t('Môn tương đương','Equivalent course')].map(x => `<th rowspan="2">${x}</th>`).join('')}
       <th colspan="3">${t('Điểm số','Scores')}</th><th rowspan="2">${outcome}</th><th rowspan="2" class="hidden-print">${detail}</th>
       </tr><tr><th>${mark}</th><th>${t('Điểm 4','4-point')}</th><th>${grade}</th></tr>`
-    : `<tr>${[...main, mark, grade, outcome, t('Ghi chú','Notes')].map(x => `<th>${x}</th>`).join('')}<th class="hidden-print">${detail}</th></tr>`;
-  const key = `<div class="alert alert-info smallTxt config-alert">
-    <strong><u>${t('Ghi chú:', 'Note:')}</u></strong><br>
-    ${t('_Những môn có dấu (*) sẽ không tính điểm trung bình mà chỉ là môn điều kiện.', 'Courses marked (*) do not count towards the average.')}<br>
-    <div>${statusIcon(true)} =&gt; ${statusText(true)}</div><div>${statusIcon(false)} =&gt; ${statusText(false)}</div>
-  </div>`;
+    : `<tr>${[...main, mark, grade, outcome].map(x => `<th>${x}</th>`).join('')}<th class="hidden-print">${detail}</th></tr>`;
   $('#export').disabled = !visible.length;
-  $('#results').innerHTML = visible.length ? `${curriculum ? '' : key}
+  $('#results').innerHTML = visible.length ? `
     <div class="table-viewport" tabindex="0" role="region" aria-label="${t('Bảng điểm', 'Grades')}">
       <table class="table-hover ${curriculum ? 'table table-bordered curriculum' : 'marks-table'}">
         <caption class="data-caption">${gradeNotice()}</caption>

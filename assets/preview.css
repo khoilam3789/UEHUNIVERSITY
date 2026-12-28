@@ -127,7 +127,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
 .auth-preview .ap-email svg { color: #d53e2d; }
 .auth-preview .ap-teams { background: #5d60c5; margin-top: 10px; }
 .auth-preview .ap-teams svg { color: #5d60c5; }
-.auth-preview .ap-footnote { color: #626e75; font-size: 12px; margin: 12px 0 0; }
 
 @media (min-width: 768px) {
   .auth-preview .ap-content { padding-top: clamp(28px, 10vh, 112px); }
@@ -192,7 +191,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
     padding: 0 16px;
     margin-bottom: 10px;
   }
-  .auth-preview .ap-remember, .auth-preview .ap-footnote,
+  .auth-preview .ap-remember,
   .auth-preview .ap-field span + span { font-size: clamp(13px, .86vw, 16px); }
   .auth-preview .ap-divider { font-size: clamp(12px, .75vw, 14px); margin: 15px 0; }
 }

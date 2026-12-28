@@ -95,14 +95,15 @@ body:has(dialog[open]) { overflow: hidden; }
 .mark-views label { display: inline-flex; align-items: center; gap: 5px; font-weight: normal; cursor: pointer; margin: 0; }
 #page .mark-views input { margin: 4px 0 0; }
 .mark-views label span { padding-top: 5px; }
+#grade-key summary { display: list-item; cursor: pointer; color: #005f69; padding: 6px 0; }
+#grade-key summary:focus-visible { outline: 2px solid #1473ab; }
 .table-viewport { width: 100%; overflow-x: auto; margin-bottom: 12px; }
 .table-viewport table { margin-bottom: 0; }
 .marks-table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 680px; }
 .marks-table td, .marks-table th { border: 1px solid #808080; text-align: center; }
 .marks-table .course-row td { padding: 2px !important; }
 .marks-table .course-row td:nth-child(3), .marks-table .term-row td, .marks-table .summary-row td { text-align: left; }
-.marks-table .course-row td:nth-child(3) { width: 30%; }
-.marks-table .course-row td:nth-child(8) { width: 20%; padding: 7px !important; }
+.marks-table .course-row td:nth-child(3) { width: 40%; }
 .marks-table .term-row { background: #c7d6f3; color: blue; font-weight: bold; }
 .marks-table .summary-row { background: #f7eedf; font-weight: bold; }
 .marks-table .summary-row td { vertical-align: top; }
