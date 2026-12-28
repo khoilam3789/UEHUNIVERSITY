@@ -26,6 +26,9 @@ function renderPreview(en) {
           </div>
         </div>
 
+        <div class="ap-main">
+          <div class="ap-campus" role="img" aria-label="${t('Khuôn viên UEH nhìn từ trên cao', 'Aerial view of the UEH campus')}"></div>
+          <div class="ap-panel">
         <h1>${t('Xác minh tài khoản UEH', 'UEH account verification')}</h1>
         <p class="ap-subtitle">${t('Dành cho người học UEH', 'For UEH students')}</p>
         <p class="ap-note">${t('Bài tập giao diện · Không phải trang đăng nhập chính thức', 'Interface exercise · Unofficial preview')}</p>
@@ -68,6 +71,8 @@ function renderPreview(en) {
           ${t('Đăng nhập bằng MS Teams', 'Sign in with MS Teams')}
         </div>
         <p class="ap-footnote">${t('Hai tùy chọn này chỉ dùng để minh họa giao diện.', 'These two options are shown for illustration only.')}</p>
+          </div>
+        </div>
       </div>
     </div>`;
 }

@@ -157,3 +157,68 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
 @media (min-width: 768px) {
   .auth-preview .ap-content { padding-top: clamp(28px, 10vh, 112px); }
 }
+
+/* Ảnh khuôn viên UEH chỉ hiển thị ở bố cục hai cột. */
+.auth-preview .ap-campus { display: none; }
+@media (min-width: 992px) {
+  .auth-preview .ap-content {
+    --edge: clamp(20px, 2.5vw, 40px);
+    --top: clamp(16px, 1.05vw, 20px);
+    --logo: clamp(38px, 2.36vw, 45px);
+    --space: clamp(12px, .8vw, 15px);
+    max-width: 1650px;
+    padding: var(--top) var(--edge);
+  }
+  .auth-preview .ap-header {
+    min-height: var(--logo);
+    margin-bottom: var(--space);
+  }
+  .auth-preview .ap-header img {
+    height: var(--logo);
+    width: auto;
+    margin: 0;
+  }
+  .auth-preview .ap-main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-height: calc(100svh - 2 * var(--top) - var(--logo) - var(--space));
+  }
+  .auth-preview .ap-campus {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: clamp(18px, 1.3vw, 25px);
+  }
+  .auth-preview .ap-campus::before {
+    content: "";
+    position: absolute;
+    inset: -6%;
+    background: url("ueh-campus.jpg") center / cover no-repeat;
+  }
+  .auth-preview .ap-panel {
+    width: min(100% - 36px, clamp(460px, 31.3vw, 600px));
+    place-self: center;
+  }
+  .auth-preview .ap-panel h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 2.08vw, 40px);
+    font-weight: 600;
+  }
+  .auth-preview .ap-subtitle { font-size: clamp(14px, 1vw, 19px); }
+  .auth-preview .ap-note { font-size: clamp(15px, 1vw, 19px); margin: 4px 0 20px; }
+  .auth-preview .ap-field, .auth-preview .ap-method, .auth-preview .ap-enter {
+    font-size: clamp(16px, 1.05vw, 20px);
+    border-radius: 12px;
+    min-height: clamp(46px, 3vw, 57px);
+  }
+  .auth-preview .ap-field {
+    min-height: clamp(56px, 3.8vw, 73px);
+    padding: 0 16px;
+    margin-bottom: 10px;
+  }
+  .auth-preview .ap-remember, .auth-preview .ap-footnote,
+  .auth-preview .ap-field span + span { font-size: clamp(13px, .86vw, 16px); }
+  .auth-preview .ap-divider { font-size: clamp(12px, .75vw, 14px); margin: 15px 0; }
+  .auth-preview .ap-offline { min-height: clamp(62px, 4.2vw, 80px); max-width: 375px; }
+}
