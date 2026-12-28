@@ -40,7 +40,8 @@ const semesters = [
       ['ACC507205', 'Thông tin chi phí phục vụ ra quyết định', 'Cost Information for Decision Making', 3, {mid: 2.6, total: 6.3, simulated: {mid: 8.5, total: 9.3}}],
       ['ADM535021', 'Sinh hoạt lớp hk3.1[4]', 'Class meeting hk3.1[4]', 0, {conditional: true}],
       ['ENG513198', 'Tiếng Anh lĩnh vực Kinh doanh (HP2)', 'Business English (Part 2)', 3],
-      ['FIN505043', 'Tài chính doanh nghiệp', 'Corporate Finance', 3, {mid: 6.0, total: 8.0, simulated: {mid: 8.5, total: 9.3}}],
+      ['FIN505043', 'Tài chính doanh nghiệp', 'Corporate Finance', 3,
+        {mid: 6.0, end: 10.0, midWeight: 50, total: 8.0, simulated: {mid: 8.5, total: 9.3}}],
       ['MAN502281', 'Phương pháp nghiên cứu (COB)', 'Research Methods (COB)', 3, {mid: 3.4, total: 6.0, simulated: {mid: 8.0, total: 8.3}}],
       ['POL510024', 'Kinh tế chính trị Mác LêNin', 'Marxist-Leninist Political Economy', 2, {total: 6.8}],
       ['POL510025', 'Chủ nghĩa xã hội khoa học', 'Scientific Socialism', 2],
@@ -100,7 +101,7 @@ function matchingSemesters() {
 
 function score(n, precision = 1) {
   if (!Number.isFinite(n)) return '';
-  return n.toLocaleString(english ? 'en-US' : 'vi-VN',
+  return n.toLocaleString('en-US',
     {minimumFractionDigits: precision, maximumFractionDigits: precision});
 }
 
@@ -207,7 +208,7 @@ function gradeComparison(course) {
 function courseRows(semester, courses, curriculum) {
   const field = filters.scale === '10' ? 'total' : 'points';
   return courses.map((c, i) => `<tr class="course-row">
-    <td>${i + 1}</td><td>${c.code}</td><td>${c.name}</td><td data-unit="${t('TC','cr.')}">${c.credits}</td>
+    <td>${i + 1}</td><td>${c.code}</td><td>${c.name}</td><td>${c.credits}</td>
     ${curriculum
       ? `<td></td><td>${score(c.total)}</td><td>${score(c.points)}</td>`
       : `<td>${score(c[field])}</td>`}
@@ -243,11 +244,17 @@ function renderResults() {
   const main = [t('STT','No.'),t('Mã LHP','Code'),t('Tên HP','Course'),t('Số TC','Credits')];
   const mark = t('Điểm','Score'), grade = t('Điểm chữ','Grade'), outcome = t('Kết quả','Result');
   const detail = t('Chi tiết','Details'), note = t('Ghi chú','Notes');
+  const studentHeadings = [...main, mark, grade, outcome, note, detail];
+  const shortHeadings = {Credits: 'Cr.', Result: 'Pass', Notes: 'Note', Details: 'Info'};
   const headings = curriculum
     ? `<tr>${[...main, t('Môn tương đương','Equivalent course')].map(x => `<th rowspan="2">${x}</th>`).join('')}
       <th colspan="3">${t('Điểm số','Scores')}</th><th rowspan="2">${outcome}</th><th rowspan="2">${note}</th><th rowspan="2" class="hidden-print">${detail}</th>
       </tr><tr><th>${mark}</th><th>${t('Điểm 4','4-point')}</th><th>${grade}</th></tr>`
-    : `<tr>${[...main, mark, grade, outcome, note].map(x => `<th>${x}</th>`).join('')}<th class="hidden-print">${detail}</th></tr>`;
+    : `<tr>${studentHeadings.map(name => {
+        const short = shortHeadings[name];
+        const label = short ? `<span class="full-heading">${name}</span><abbr title="${name}">${short}</abbr>` : name;
+        return `<th${name === detail ? ' class="hidden-print"' : ''}>${label}</th>`;
+      }).join('')}</tr>`;
   $('#export').disabled = !visible.length;
   $('#results').innerHTML = visible.length ? `
     <div class="table-viewport" tabindex="0" role="region" aria-label="${t('Bảng điểm', 'Grades')}">
@@ -257,31 +264,50 @@ function renderResults() {
     </div>` : `<div class="alert alert-info">${t('Không có học phần trong kỳ đã chọn.', 'No courses match this selection.')}</div>`;
 }
 
+function assessmentTable({mid, end, midWeight, total, simulated} = {}) {
+  const headings = [t('STT', 'No.'), t('Tên thành phần', 'Assessment'), t('Trọng số', 'Weight'),
+    ...[1, 2, 3].map(n => t(`Điểm lần ${n}`, `Attempt ${n}`))];
+  const rows = [];
+  if (mid != null) rows.push([t('Điểm Thi giữa học phần', 'Midterm exam'), midWeight, mid]);
+  if (end != null) rows.push([t('Điểm thi kết thúc học phần', 'Final exam'), midWeight == null ? null : 100 - midWeight, end]);
+
+  // Chỉ dùng điểm thành phần đã có, không coi điểm tự nhập là lần thi khác.
+  const totalLabel = simulated ? t('Điểm tổng kết ban đầu', 'Original overall grade') : t('Điểm tổng kết', 'Overall grade');
+  const body = rows.length ? rows.map(([name, weight, mark], i) => `<tr>
+      <td>${i + 1}</td><td>${name}</td><td>${weight == null ? '' : weight + '%'}</td>
+      <td>${score(mark, 2)}</td><td></td><td></td>
+    </tr>`).join('') : `<tr><td colspan="6">${total == null
+      ? t('Học phần này chưa có điểm.', 'No grade is available yet.')
+      : `${totalLabel}: ${score(total, 2)} (${gradeFor(total).letter})`}</td></tr>`;
+  return `<table class="assessment-table" aria-labelledby="detail-title">
+    <thead><tr>${headings.map(name => `<th scope="col">${name}</th>`).join('')}</tr></thead>
+    <tbody>${body}</tbody>
+  </table>`;
+}
+
+function courseComparison({original, mid, total}) {
+  if (!original) return '';
+  const result = n => `${score(n)} (${gradeFor(n).letter})`;
+  return `<details class="course-comparison">
+    <summary>${t('Đối chiếu điểm', 'Compare grades')}</summary>
+    <table class="table table-bordered">
+      <thead><tr><th>${t('Thành phần', 'Assessment')}</th><th>${t('Điểm ban đầu', 'Original grade')}</th>
+        <th>${t('Điểm hiển thị', 'Displayed grade')}</th></tr></thead>
+      <tbody>
+        ${mid == null ? '' : `<tr><td>${t('Giữa học phần', 'Midterm')}</td><td>${score(original.mid)}</td><td>${score(mid)}</td></tr>`}
+        <tr><td>${t('Tổng kết', 'Total')}</td><td>${result(original.total)}</td><td>${result(total)}</td></tr>
+      </tbody>
+    </table>
+  </details>`;
+}
+
 function showCourse(code, semesterKey) {
   const semester = semesters.find(s => `${s.year}-${s.term}` === semesterKey);
   const row = semester?.courses.find(([id]) => id === code);
   if (!row) return;
   const course = getCourse(row);
-  const original = course.original;
-  const totalText = total => `${score(total)} (${gradeFor(total).letter})`;
-  const items = [];
-  if (course.mid != null) {
-    items.push([t('Thi giữa học phần', 'Midterm exam'), score(original?.mid), score(course.mid)]);
-  }
-  if (course.total != null) {
-    items.push([t('Tổng kết', 'Total'), original ? totalText(original.total) : '', totalText(course.total)]);
-  }
-  const details = items.length ? `<table class="table table-bordered">
-    <thead><tr><th>${t('Thành phần', 'Assessment')}</th>
-      ${original ? `<th>${t('Điểm ban đầu', 'Original grade')}</th><th>${t('Điểm hiển thị', 'Displayed grade')}</th>`
-        : `<th>${t('Điểm', 'Score')}</th>`}</tr></thead>
-    <tbody>${items.map(([part, initial, value]) => `<tr><td>${part}</td>
-      ${original ? `<td class="text-center">${initial}</td>` : ''}
-      <td class="text-center">${value}</td></tr>`).join('')}</tbody>
-    </table>` : `<p>${t('Học phần này chưa có điểm.', 'No grade is available yet.')}</p>`;
-  openDetail(t('Chi tiết điểm học phần', 'Course results'),
-    `<p><b>${course.code} – ${course.name}</b> · ${semester.term} ${semester.year}</p>
-    ${details}${course.conditional ? `<p>${t('* Môn điều kiện, không tính điểm trung bình.', '* Excluded from averages.')}</p>` : ''}`);
+  const note = course.conditional ? `<p>${t('* Môn điều kiện, không tính điểm trung bình.', '* Excluded from averages.')}</p>` : '';
+  openDetail(t(row[1], row[2]), assessmentTable(row[4]) + courseComparison(course) + note, 'course');
 }
 
 function exportResults() {

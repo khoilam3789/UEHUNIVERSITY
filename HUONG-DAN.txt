@@ -24,11 +24,12 @@ Phạm vi
   có tiêu đề, ngày gửi và trạng thái đã đọc. Tên người gửi đã được ẩn.
 • Màn hình đăng nhập dựa trên ảnh tham khảo. Các lựa chọn email và
   MS Teams không hoạt động trên trang này.
-• Bảng điểm có 38 dòng trong bốn học kỳ. Chọn năm 2026 và “Học kỳ cuối”
-  rồi bấm “Chi tiết” để đối chiếu điểm ban đầu với điểm tự nhập ở bốn môn.
+• Bảng điểm có 38 dòng trong bốn học kỳ. Bấm “Chi tiết” để xem điểm
+  thành phần, trọng số và các lần thi. Ô trống là dữ liệu chưa có.
+  Bốn môn có điểm tự nhập ở học kỳ cuối năm 2026 có thêm mục “Đối chiếu điểm”.
 • Chỉ các môn có điểm và không có dấu * mới được tính vào trung bình
   theo số tín chỉ. Học kỳ chưa có điểm vẫn hiện kết quả tích lũy trước đó.
 • Trên bản in và trong tệp Excel, cột Ghi chú đối chiếu điểm ban đầu
-  với điểm hiển thị theo dạng “6,6 → 9,0”.
+  với điểm hiển thị theo dạng “6.6 → 9.0”.
 • Các dịch vụ ngoài những màn hình đã lưu chỉ có mục trong menu.
   Chuyển ngôn ngữ thay đổi giao diện, giữ nguyên nội dung thông báo gốc.

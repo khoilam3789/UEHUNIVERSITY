@@ -131,12 +131,14 @@ function noticePage() {
   </table>`;
 }
 
-function openDetail(title, html) {
+function openDetail(title, html, view = 'info') {
+  modal.dataset.view = view;
   $('#detail-title').textContent = title;
   $('#detail-body').innerHTML = html;
   $('#detail .close').setAttribute('aria-label', t('Đóng', 'Close'));
   $('#detail .btn').textContent = t('Đóng', 'Close');
   modal.showModal();
+  modal.scrollTop = 0;
 }
 
 function openNotice(button) {
