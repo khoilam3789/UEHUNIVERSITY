@@ -30,7 +30,7 @@ function renderPreview(en) {
           <div class="ap-panel">
         <h1>${t('Xác minh tài khoản UEH', 'UEH account verification')}</h1>
         <p class="ap-subtitle">${t('Dành cho người học UEH', 'For UEH students')}</p>
-        <p class="ap-note">${t('Bài tập giao diện · Không phải trang đăng nhập chính thức', 'UI exercise · Not an official sign-in page')}</p>
+        <p class="ap-note">${t('Đây không phải trang đăng nhập của UEH.', 'This is not a UEH sign-in page.')}</p>
 
         <div class="ap-field">
           <span>${t('Tài khoản sinh viên', 'Student account')}</span>
@@ -39,11 +39,11 @@ function renderPreview(en) {
           <span>${t('Mật khẩu', 'Password')}</span>
           <span>${t('Không sử dụng', 'Not used')}</span>
         </div>
-        <div class="ap-remember"><span aria-hidden="true">✓</span>${t('Tài khoản mẫu đã được chọn', 'Sample account selected')}</div>
+        <div class="ap-remember"><span aria-hidden="true">✓</span>${t('Truy cập với tư cách khách', 'Guest access')}</div>
 
         <a class="ap-enter" href="index.html${en ? '?lang=en' : ''}">${t('Xem cổng thông tin', 'View student portal')}</a>
 
-        <p class="ap-divider">${t('Các hình thức đăng nhập minh họa', 'Illustrated sign-in methods')}</p>
+        <p class="ap-divider">${t('Các hình thức đăng nhập khác', 'Other sign-in options')}</p>
         <div class="ap-method ap-email">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2" y="5" width="20" height="14" rx="2"/>
@@ -58,7 +58,7 @@ function renderPreview(en) {
           </svg>
           ${t('Đăng nhập bằng MS Teams', 'Sign in with MS Teams')}
         </div>
-        <p class="ap-footnote">${t('Hai tùy chọn này chỉ dùng để minh họa giao diện.', 'These two options are shown for illustration only.')}</p>
+        <p class="ap-footnote">${t('Trang này không hỗ trợ đăng nhập qua email hoặc MS Teams.', 'Email and MS Teams sign-in are unavailable on this site.')}</p>
           </div>
         </div>
       </div>
@@ -67,7 +67,7 @@ function renderPreview(en) {
 
 function showLogin(english) {
   document.documentElement.lang = english ? 'en' : 'vi';
-  document.title = english ? 'Sign in · UI exercise' : 'Đăng nhập · Bài tập giao diện';
+  document.title = english ? 'Sign in' : 'Đăng nhập';
   document.getElementById('preview').innerHTML = renderPreview(english);
 }
 

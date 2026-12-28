@@ -51,7 +51,7 @@ const sections = [
 const available = new Set(['thong-bao','ket-qua-hoc-tap','chuong-trinh']);
 const currentRoute = () => available.has(location.hash.slice(1)) ? location.hash.slice(1) : 'thong-bao';
 const unreadCount = () => notices.filter(n => !n.read).length;
-const label = () => t('Bản mô phỏng · Dữ liệu mẫu', 'Simulation · Sample data');
+const siteNotice = () => t('Trang không thuộc UEH', 'Independent of UEH');
 
 function menuLink(id, name) {
   if (id === 'xac-minh') return `<a href="login.html${english ? '?lang=en' : ''}">${name}</a>`;
@@ -73,7 +73,7 @@ function drawNavigation() {
     </ul>
     <ul class="nav navbar-nav navbar-right"><li class="dropdown stylecolor">
       <a href="#tai-khoan" id="account" class="stylecolor" aria-expanded="false" aria-controls="account-list">
-        <span>${t('Sinh viên mẫu', 'Sample student')}</span> <span class="caret"></span>
+        <span>${t('Khách', 'Guest')}</span> <span class="caret"></span>
       </a>
       <ul id="account-list" class="dropdown-menu stylecolor">
         <li>${menuLink('ThongTin', t('Thông tin','Information'))}</li>
@@ -106,12 +106,12 @@ function drawNavigation() {
   $('#ddlCulture').setAttribute('aria-label', t('Ngôn ngữ', 'Language'));
   $('#ddlCulture').value = english ? 'en' : 'vi';
   $('#skip').textContent = t('Đến nội dung chính','Skip to content');
-  $('#demo-label').textContent = t('Bài tập giao diện · Dữ liệu mẫu', 'UI exercise · Sample data');
+  $('#site-notice').textContent = siteNotice();
   $('#address').textContent = t('Trụ sở: 59C Nguyễn Đình Chiểu, Phường Xuân Hòa, TP. Hồ Chí Minh',
     'Address: 59C Nguyễn Đình Chiểu, Xuân Hòa Ward, Ho Chi Minh City');
   $('#phone').textContent = t('Điện thoại: ', 'Telephone: ') + '028 7306 1976';
   $('#preview-link').href = english ? 'login.html?lang=en' : 'login.html';
-  $('#preview-link').textContent = t('Trang đăng nhập mẫu','Sample sign-in page');
+  $('#preview-link').textContent = t('Trang đăng nhập','Sign in');
 }
 
 function noticePage() {
@@ -124,10 +124,10 @@ function noticePage() {
   </table>`;
 }
 
-function openDetail(title, html) {
+function openDetail(title, html, notice = siteNotice()) {
   $('#detail-title').textContent = title;
   $('#detail-body').innerHTML = html;
-  $('#detail-label').textContent = label();
+  $('#detail-label').textContent = notice;
   $('#detail .close').setAttribute('aria-label', t('Đóng', 'Close'));
   $('#detail .btn').textContent = t('Đóng', 'Close');
   modal.showModal();
@@ -140,16 +140,16 @@ function openNotice(button) {
   button.closest('tr').classList.remove('unread');
   openDetail(t('Thông báo', 'Announcement'), `<p class="title_topicdisplay">${escapeText(item.title)}</p>
     <p>${t(escapeText(item.sender), 'Name hidden')} · ${item.date}</p><hr>
-    <p>${t('Bản lưu chỉ có tiêu đề, người gửi và ngày gửi của thông báo này.',
-      'Only the title, sender and date were included in the saved announcement list.')}</p>`);
+    <p>${t('Không có nội dung chi tiết cho thông báo này.',
+      'No further details are available for this announcement.')}</p>`);
 }
 
 function openInfo(link) {
-  let message = t('Mục này cần kết nối với hệ thống trường và không có trong các trang đã lưu.',
-    'This service needs the university system and is not included in the saved pages.');
+  let message = t('Dịch vụ này chỉ có trên hệ thống của trường.',
+    'This service is only available on the university portal.');
   switch (link.dataset.info) {
     case 'ThongTin':
-      message = t('Sinh viên mẫu', 'Sample student');
+      message = t('Bạn đang truy cập với tư cách khách.', 'You are browsing as a guest.');
       break;
     case 'HocPhan':
       message = semesters.flatMap(s => s.courses).map(getCourse).map(c =>
@@ -185,12 +185,12 @@ function goToContent() {
 function drawPage(navigate = false) {
   if (modal.open) modal.close();
   document.documentElement.lang = english ? 'en' : 'vi';
-  document.title = t('Cổng thông tin Đào tạo · Bản mô phỏng', 'Student portal · Sample data');
+  document.title = t('Cổng thông tin Đào tạo', 'Student portal');
   const route = currentRoute();
   drawNavigation();
   const home = route === 'thong-bao';
   const title = home ? t('Thông báo chung', 'Announcements') : t('Kết quả học tập', 'Academic results');
-  $('#page-title').innerHTML = `${home ? '' : `<span class="page-demo">${t('Dữ liệu mẫu','Sample data')}</span>`}${title}`;
+  $('#page-title').textContent = title;
   $('#page').innerHTML = (home ? noticePage() : marksPage()) +
     `<button type="button" id="back" class="link-back btn btn-link">↑ ${t('Chức năng','Functions')}</button>`;
   if (!home) renderResults();

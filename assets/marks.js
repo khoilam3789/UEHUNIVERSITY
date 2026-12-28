@@ -1,6 +1,6 @@
 "use strict";
 
-// Dữ liệu thực hành. Chỉ tính theo trọng số khi có đủ hai điểm thành phần.
+// Chỉ tính theo trọng số khi có đủ hai điểm thành phần.
 function weightedMarks(mid, end) {
   return {mid, end, total: Math.round(mid * 4 + end * 6) / 10};
 }
@@ -44,6 +44,7 @@ const gradeKey = [
   ['Điểm chuyển đạt', 'Transferred pass', 'P']
 ];
 const filters = {year: '0', term: '0', scale: '10', view: 'student'};
+const gradeNotice = () => t('Điểm tự nhập · Không có giá trị xác nhận', 'Self-reported grades · Unofficial');
 const gradeBands = [[9,'A+',4], [8.5,'A',4], [8,'B+',3.5], [7,'B',3],
   [6.5,'C+',2.5], [5.5,'C',2], [5,'D+',1.5], [4,'D',1], [0,'F',0]];
 
@@ -80,7 +81,7 @@ function marksPage() {
   return `<div class="form-inline col-md-12 magin-bottom-5px">
     <div class="row"><div class="col-md-6 form-group">
       <label for="ddlStudyProgram">${t('Chương trình đào tạo', 'Study programme')}</label>
-      <select class="form-control" id="ddlStudyProgram"><option>${t('Chương trình minh họa – LAB', 'Sample study programme – LAB')}</option></select>
+      <select class="form-control" id="ddlStudyProgram"><option>${t('Tất cả học phần', 'All courses')}</option></select>
     </div></div>
     <br>
     <div class="row">
@@ -187,12 +188,12 @@ function renderResults() {
   </div>`;
   $('#export').disabled = !visible.length;
   $('#results').innerHTML = visible.length ? `${curriculum ? '' : key}
-    <div class="table-viewport" tabindex="0" role="region" aria-label="${t('Bảng điểm mẫu', 'Sample grades')}">
+    <div class="table-viewport" tabindex="0" role="region" aria-label="${t('Bảng điểm', 'Grades')}">
       <table class="table-hover ${curriculum ? 'table table-bordered curriculum' : 'marks-table'}">
-        <caption class="data-caption">${t('Bản mô phỏng · Dữ liệu mẫu', 'Simulation · Sample data')}</caption>
+        <caption class="data-caption">${gradeNotice()}</caption>
         <thead>${headings}</thead><tbody>${curriculum ? curriculumRows(visible) : studentRows(visible)}</tbody>
       </table>
-    </div>` : `<div class="alert alert-info">${t('Không có học phần mẫu trong kỳ đã chọn.', 'No sample courses match this selection.')}</div>`;
+    </div>` : `<div class="alert alert-info">${t('Không có học phần trong kỳ đã chọn.', 'No courses match this selection.')}</div>`;
 }
 
 function showCourse(code) {
@@ -207,7 +208,7 @@ function showCourse(code) {
     <table class="table table-bordered">
       <thead><tr><th>${t('Thành phần', 'Assessment')}</th>${showWeights ? `<th>${t('Trọng số', 'Weight')}</th>` : ''}<th>${t('Điểm', 'Score')}</th></tr></thead>
       <tbody>${items.map(([part, weight, value]) => `<tr><td>${part}</td>${showWeights ? `<td class="text-center">${weight}</td>` : ''}<td class="text-center">${value}</td></tr>`).join('')}</tbody>
-    </table>`);
+    </table>`, gradeNotice());
 }
 
 function exportResults() {
@@ -217,6 +218,6 @@ function exportResults() {
     ...columns.map(field => `${t('Điểm','Score')} / ${field === 'total' ? 10 : 4}`), t('Điểm chữ','Grade'), t('Kết quả','Result')];
   const rows = matchingSemesters().flatMap(s => s.courses.map(getCourse).map(c =>
     [s.year, s.term, c.code, c.name, c.credits, ...columns.map(key => c[key]), c.letter, statusText(c.passed)]));
-  downloadWorkbook([header, ...rows], english);
+  downloadWorkbook([header, ...rows], english, gradeNotice());
 }
 

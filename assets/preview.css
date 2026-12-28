@@ -195,5 +195,4 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
   .auth-preview .ap-remember, .auth-preview .ap-footnote,
   .auth-preview .ap-field span + span { font-size: clamp(13px, .86vw, 16px); }
   .auth-preview .ap-divider { font-size: clamp(12px, .75vw, 14px); margin: 15px 0; }
-  .auth-preview .ap-offline { min-height: clamp(62px, 4.2vw, 80px); max-width: 375px; }
 }

@@ -1,9 +1,8 @@
 "use strict";
 
 // Tạo tệp Excel ngay trong trình duyệt. Chuỗi luôn là văn bản, kể cả khi bắt đầu bằng "=".
-function downloadWorkbook(rows, english) {
-  const title = english ? "SIMULATION – SAMPLE DATA" : "BẢN MÔ PHỎNG – DỮ LIỆU MẪU";
-  const name = english ? "Sample results" : "Kết quả mẫu";
+function downloadWorkbook(rows, english, title) {
+  const name = english ? "Academic results" : "Kết quả học tập";
   const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const ns = "http://schemas.openxmlformats.org/";
   const rel = ns + "officeDocument/2006/relationships";
@@ -96,7 +95,7 @@ function downloadWorkbook(rows, english) {
 
   const link = document.createElement("a");
   link.href = URL.createObjectURL(zip(Object.entries(files)));
-  link.download = english ? "sample-results.xlsx" : "ket-qua-mau.xlsx";
+  link.download = english ? "academic-results.xlsx" : "ket-qua-hoc-tap.xlsx";
   document.body.append(link);
   link.click();
   link.remove();

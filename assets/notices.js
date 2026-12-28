@@ -1,4 +1,4 @@
-// Danh sách thông báo đã ẩn tên người gửi. Trạng thái đã đọc dùng để minh họa.
+// Danh sách thông báo đã ẩn tên người gửi. Thay đổi trạng thái đã đọc chỉ có hiệu lực đến khi tải lại trang.
 const notices = [
   {"title": "Về thay đổi lịch nhận chứng chỉ Giáo dục QP-AN 2026", "sender": "Đã ẩn tên", "date": "02/12/2026", "read": false},
   {"title": "Thông báo nhận chứng chỉ Giáo dục Quốc phòng - An ninh năm 2026", "sender": "Đã ẩn tên", "date": "30/11/2026", "read": false},
