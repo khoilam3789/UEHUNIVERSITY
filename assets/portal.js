@@ -55,16 +55,19 @@ function currentRoute() {
   return available.has(route) ? route : 'thong-bao';
 }
 const unreadCount = () => notices.filter(n => !n.read).length;
-const siteNotice = () => t('Trang không thuộc UEH', 'Independent of UEH');
 
 function menuLink(id, name) {
-  if (id === 'xac-minh') return `<a href="login.html${english ? '?lang=en' : ''}">${name}</a>`;
+  if (id === 'xac-minh') return `<a data-exit href="login.html${english ? '?lang=en' : ''}">${name}</a>`;
   return available.has(id)
     ? `<a href="#${id}" data-route="${id}">${name}</a>`
     : `<a href="#${id}" data-info="${id}">${name}</a>`;
 }
 
 function drawNavigation() {
+  const maskedId = demoAccount.maskedId;
+  const profileName = currentRoute() === 'thong-tin-ca-nhan' && studentProfile.accountName;
+  const accountName = profileName || (maskedId ? 'Demo · ' + maskedId : t('Khách', 'Guest'));
+  const loginAction = maskedId ? t('Thoát', 'Sign out') : t('Đăng nhập demo', 'Demo sign-in');
   const topLinks = [
     ['thong-bao', 'Trang chủ', 'Home'],
     ['chuong-trinh', 'Ngành - Chương trình đào tạo', 'Majors and study programmes'],
@@ -77,13 +80,13 @@ function drawNavigation() {
     </ul>
     <ul class="nav navbar-nav navbar-right"><li class="dropdown stylecolor">
       <a href="#tai-khoan" id="account" class="stylecolor" aria-expanded="false" aria-controls="account-list">
-        <span>${t('Khách', 'Guest')}</span> <span class="caret"></span>
+        <span>${escapeText(accountName)}</span> <span class="caret"></span>
       </a>
       <ul id="account-list" class="dropdown-menu stylecolor">
         <li>${menuLink('thong-tin-ca-nhan', t('Thông tin','Information'))}</li>
         <li>${menuLink('DoiMatKhau', t('Đổi mật khẩu','Change password'))}</li>
         <li class="divider"></li>
-        <li>${menuLink('xac-minh', t('Thoát','Exit'))}</li>
+        <li>${menuLink('xac-minh', loginAction)}</li>
       </ul>
     </li></ul>`;
 
@@ -114,7 +117,7 @@ function drawNavigation() {
     'Address: 59C Nguyễn Đình Chiểu, Xuân Hòa Ward, Ho Chi Minh City');
   $('#phone').textContent = t('Điện thoại: ', 'Telephone: ') + '028 7306 1976';
   $('#preview-link').href = english ? 'login.html?lang=en' : 'login.html';
-  $('#preview-link').textContent = t('Trang đăng nhập','Sign in');
+  $('#preview-link').textContent = loginAction;
 }
 
 function noticePage() {
@@ -127,7 +130,7 @@ function noticePage() {
   </table>`;
 }
 
-function openDetail(title, html, notice = siteNotice()) {
+function openDetail(title, html, notice = '') {
   $('#detail-title').textContent = title;
   $('#detail-body').innerHTML = html;
   $('#detail-label').textContent = notice;
@@ -192,8 +195,10 @@ function drawPage(navigate = false) {
   const home = route === 'thong-bao';
   let content;
   if (profile) {
-    $('#page-title').innerHTML = `<span class="profile-demo-label">${t('Hồ sơ mẫu', 'Demo profile')}</span>${t('Thông tin sinh viên', 'Student information')}`;
-    document.title = t('Thông tin sinh viên · Hồ sơ mẫu', 'Student information · Demo profile');
+    const label = t('Hồ sơ mẫu', 'Demo profile');
+    const title = t('Thông tin sinh viên', 'Student information');
+    $('#page-title').innerHTML = `<span class="profile-demo-label">${label}</span>${title}`;
+    document.title = `${title} · ${label}`;
     content = studentProfile.render();
   } else if (home) {
     $('#page-title').textContent = t('Thông báo chung', 'Announcements');
@@ -223,6 +228,8 @@ document.addEventListener('click', event => {
   const data = target.dataset;
   if (target.hasAttribute('data-close') || event.target === modal) {
     modal.close();
+  } else if (target.matches('[data-exit], #preview-link')) {
+    demoAccount.signOut();
   } else if (target.matches('.navbar-toggle')) {
     setMenu(!$('#menu').classList.contains('in'));
   } else if (target.id === 'account') {
@@ -277,5 +284,11 @@ document.addEventListener('keydown', event => {
   }
 });
 window.addEventListener('hashchange', onNavigate);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    if (modal.open) modal.close();
+    drawNavigation();
+  }
+});
 onNavigate();
 

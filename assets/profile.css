@@ -36,29 +36,9 @@
 }
 .profile-field strong { font-weight: 700; }
 .profile-photo { padding: 25px 15px 48px; }
-.profile-avatar {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  width: 110px;
-  height: 140px;
-  margin: 0 auto;
-  background: #2998d5;
-  color: #d7edfa;
-}
-.profile-avatar .glyphicon {
-  font-size: 81px;
+.profile-portrait {
+  display: block;
   margin: auto;
-  line-height: 1.1;
-}
-.profile-avatar strong {
-  width: 100%;
-  text-align: center;
-  background: #156b9b;
-  color: white;
-  font-size: 12px;
-  line-height: 25px;
 }
 .profile-check {
   display: inline-block;
@@ -73,6 +53,8 @@
 }
 .profile-check.checked { background: #0877de; color: white; border-color: #0877de; }
 .profile-section { margin-top: 30px; }
+.profile-contact-address .profile-field strong { display: block; }
+.profile-contact-address .profile-field { padding-bottom: 7px; }
 #student-profile .update-cell { padding: 10px 15px; }
 #student-profile .btn.btn-link {
   color: #337ab7;
@@ -94,7 +76,7 @@
   border-top: 1px solid #dfdfdf;
 }
 .profile-control label { margin: 0; }
-.profile-control select { max-width: 360px; }
+.profile-control .form-control { max-width: 360px; }
 .profile-actions { margin-top: 14px; text-align: center; }
 .profile-actions button + button { margin-left: 6px; }
 @media (min-width: 992px) and (max-width: 1199px) {
@@ -111,7 +93,7 @@
 }
 @media (max-width: 580px) {
   .profile-control { grid-template-columns: 1fr; gap: 5px; }
-  .profile-control select { max-width: none; }
+  .profile-control .form-control { max-width: none; }
   .profile-demo-label { margin-right: 0; font-size: 11px; padding: 1px 4px; }
 }
 @media print {

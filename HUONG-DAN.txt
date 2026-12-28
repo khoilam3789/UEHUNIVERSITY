@@ -1,20 +1,23 @@
-CỔNG THÔNG TIN ĐÀO TẠO
-Trang này không thuộc hệ thống của UEH.
+CỔNG THÔNG TIN ĐÀO TẠO · BẢN DEMO
 
 Cách chạy
 
 1. Giải nén toàn bộ thư mục. Giữ thư mục assets cùng cấp với hai tệp HTML.
-2. Mở login.html bằng Chrome hoặc Edge. Chọn “Xem cổng thông tin”.
-   Có thể mở thẳng index.html để vào phần thông báo.
-3. Chọn “Tra cứu thông tin” → “Kết quả học tập”. Thử lọc năm học, học kỳ,
+2. Mở login.html bằng Chrome hoặc Edge. Nhập tài khoản và mật khẩu mẫu,
+   chọn “Đăng nhập demo”. Không dùng mật khẩu thật.
+   Có thể chọn “Tiếp tục với tư cách khách” hoặc mở thẳng index.html.
+3. Chọn “Trang cá nhân” → “Thông tin cá nhân” để xem hồ sơ và ảnh thẻ.
+   Các thay đổi thông tin liên lạc chỉ có hiệu lực đến khi tải lại trang.
+4. Chọn “Tra cứu thông tin” → “Kết quả học tập”. Thử lọc năm học, học kỳ,
    hệ điểm, chuyển chế độ xem và bấm biểu tượng ở cột “Chi tiết”.
-4. Trên điện thoại, cuộn ngang bảng điểm để xem các cột ở bên phải.
-   Mở menu tài khoản rồi chọn “Thoát” để quay lại màn hình đăng nhập.
+5. Trên điện thoại, cuộn ngang bảng điểm để xem các cột ở bên phải.
+   Nếu đã đăng nhập demo, chọn “Thoát” trong menu tài khoản để kết thúc phiên.
 
 Phạm vi
 
-• Không cần máy chủ hay kết nối mạng. Trang cho phép truy cập với tư cách khách,
-  không tiếp nhận mật khẩu hoặc đăng nhập vào hệ thống trường.
+• Trình duyệt kiểm tra tài khoản mẫu ngay trên máy, không gửi mật khẩu qua mạng.
+  Tab chỉ lưu bốn số cuối của tài khoản cho đến khi bạn thoát hoặc đóng tab.
+  Khách và tài khoản mẫu đều xem được toàn bộ hồ sơ và ảnh thẻ.
 • Bố cục, ảnh, phông biểu tượng và tiêu đề thông báo dựa trên tài nguyên
   trang student.ueh.edu.vn và bản HTML đã lưu. Danh sách thông báo chỉ
   có tiêu đề, ngày gửi và trạng thái đã đọc. Tên người gửi đã được ẩn.
