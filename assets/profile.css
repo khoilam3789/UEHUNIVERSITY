@@ -1,0 +1,120 @@
+/* Layout of the student information view */
+#student-profile { color: #333; outline: 0; }
+.profile-demo-label {
+  float: right;
+  margin: 4px 5px 0 6px;
+  padding: 1px 7px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #794016;
+  background: #fff4e6;
+  border: 1px solid #efd8bd;
+  border-radius: 3px;
+}
+#student-profile h2 {
+  margin: 0;
+  color: #ac1818;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 1.42857143;
+  padding: 0 15px;
+}
+.profile-overview, .profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.profile-grid.halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.profile-grid .span-2 { grid-column: span 2; }
+.profile-grid .span-3 { grid-column: 1 / -1; }
+.profile-field {
+  padding: 9px 15px 0;
+  min-height: 30px;
+  line-height: 20px;
+  border-top: 1px solid #dfdfdf;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.profile-field strong { font-weight: 700; }
+.profile-photo { padding: 25px 15px 48px; }
+.profile-avatar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  width: 110px;
+  height: 140px;
+  margin: 0 auto;
+  background: #2998d5;
+  color: #d7edfa;
+}
+.profile-avatar .glyphicon {
+  font-size: 81px;
+  margin: auto;
+  line-height: 1.1;
+}
+.profile-avatar strong {
+  width: 100%;
+  text-align: center;
+  background: #156b9b;
+  color: white;
+  font-size: 12px;
+  line-height: 25px;
+}
+.profile-check {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 11px;
+  border: 1px solid #777;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+.profile-check.checked { background: #0877de; color: white; border-color: #0877de; }
+.profile-section { margin-top: 30px; }
+#student-profile .update-cell { padding: 10px 15px; }
+#student-profile .btn.btn-link {
+  color: #337ab7;
+  border: 1px solid #789cab;
+  border-radius: 0;
+  background: white;
+  max-width: 100%;
+  white-space: normal;
+}
+#student-profile .btn.btn-link:hover { color: #23527c; background: #f4fafc; }
+.profile-editor { padding: 0 15px 15px; }
+#student-profile .profile-editor h2 { margin: 20px 0 12px; padding: 0; }
+#student-profile .alert { margin: 10px 0; padding: 9px 12px; }
+.profile-control {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  align-items: center;
+  padding: 7px 0;
+  border-top: 1px solid #dfdfdf;
+}
+.profile-control label { margin: 0; }
+.profile-control select { max-width: 360px; }
+.profile-actions { margin-top: 14px; text-align: center; }
+.profile-actions button + button { margin-left: 6px; }
+@media (min-width: 992px) and (max-width: 1199px) {
+  #student-profile h2, .profile-field { padding-left: 10px; padding-right: 10px; }
+  #student-profile .btn.btn-link { padding: 6px; }
+}
+@media (max-width: 991px) {
+  .profile-overview, .profile-grid, .profile-grid.halves { display: block; }
+  .profile-spacer { display: none; }
+  .profile-field { padding: 7px 10px; }
+  .profile-photo { padding: 16px 0 0; }
+  #student-profile h2 { padding: 0 10px; margin: 16px 0 4px; }
+  .profile-section { margin-top: 20px; }
+}
+@media (max-width: 580px) {
+  .profile-control { grid-template-columns: 1fr; gap: 5px; }
+  .profile-control select { max-width: none; }
+  .profile-demo-label { margin-right: 0; font-size: 11px; padding: 1px 4px; }
+}
+@media print {
+  #student-profile .update-cell button, .profile-actions { display: none; }
+  .profile-section, .profile-overview { break-inside: avoid; }
+}

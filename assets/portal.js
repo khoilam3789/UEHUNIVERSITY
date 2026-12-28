@@ -8,7 +8,7 @@ const modal = $('#detail');
 const collapsed = new Set();
 const sections = [
   ['Trang cá nhân', 'Personal page', [
-    ['ThongTin', 'Thông tin cá nhân', 'Personal information'],
+    ['thong-tin-ca-nhan', 'Thông tin cá nhân', 'Personal information'],
     ['thong-bao', 'Thông báo', 'Announcements']
   ]],
   ['Tra cứu thông tin', 'Information', [
@@ -48,8 +48,12 @@ const sections = [
   ]]
 ];
 
-const available = new Set(['thong-bao','ket-qua-hoc-tap','chuong-trinh']);
-const currentRoute = () => available.has(location.hash.slice(1)) ? location.hash.slice(1) : 'thong-bao';
+const available = new Set(['thong-bao','thong-tin-ca-nhan','ket-qua-hoc-tap','chuong-trinh']);
+function currentRoute() {
+  const route = location.hash.slice(1);
+  if (route === 'ThongTin') return 'thong-tin-ca-nhan';
+  return available.has(route) ? route : 'thong-bao';
+}
 const unreadCount = () => notices.filter(n => !n.read).length;
 const siteNotice = () => t('Trang không thuộc UEH', 'Independent of UEH');
 
@@ -76,7 +80,7 @@ function drawNavigation() {
         <span>${t('Khách', 'Guest')}</span> <span class="caret"></span>
       </a>
       <ul id="account-list" class="dropdown-menu stylecolor">
-        <li>${menuLink('ThongTin', t('Thông tin','Information'))}</li>
+        <li>${menuLink('thong-tin-ca-nhan', t('Thông tin','Information'))}</li>
         <li>${menuLink('DoiMatKhau', t('Đổi mật khẩu','Change password'))}</li>
         <li class="divider"></li>
         <li>${menuLink('xac-minh', t('Thoát','Exit'))}</li>
@@ -147,9 +151,6 @@ function openInfo(link) {
   let message = t('Dịch vụ này chỉ có trên hệ thống của trường.',
     'This service is only available on the university portal.');
   switch (link.dataset.info) {
-    case 'ThongTin':
-      message = t('Bạn đang truy cập với tư cách khách.', 'You are browsing as a guest.');
-      break;
     case 'HocPhan':
       message = semesters.flatMap(s => s.courses).map(getCourse).map(c =>
         `<p><b>${c.code}</b> · ${c.name} (${c.credits} ${t('tín chỉ','credits')})</p>`).join('');
@@ -187,12 +188,23 @@ function drawPage(navigate = false) {
   document.title = t('Cổng thông tin Đào tạo', 'Student portal');
   const route = currentRoute();
   drawNavigation();
+  const profile = route === 'thong-tin-ca-nhan';
   const home = route === 'thong-bao';
-  const title = home ? t('Thông báo chung', 'Announcements') : t('Kết quả học tập', 'Academic results');
-  $('#page-title').textContent = title;
-  $('#page').innerHTML = (home ? noticePage() : marksPage()) +
+  let content;
+  if (profile) {
+    $('#page-title').innerHTML = `<span class="profile-demo-label">${t('Hồ sơ mẫu', 'Demo profile')}</span>${t('Thông tin sinh viên', 'Student information')}`;
+    document.title = t('Thông tin sinh viên · Hồ sơ mẫu', 'Student information · Demo profile');
+    content = studentProfile.render();
+  } else if (home) {
+    $('#page-title').textContent = t('Thông báo chung', 'Announcements');
+    content = noticePage();
+  } else {
+    $('#page-title').textContent = t('Kết quả học tập', 'Academic results');
+    content = marksPage();
+  }
+  $('#page').innerHTML = content +
     `<button type="button" id="back" class="link-back btn btn-link">↑ ${t('Chức năng','Functions')}</button>`;
-  if (!home) renderResults();
+  if (!home && !profile) renderResults();
   if (navigate) goToContent();
 }
 
@@ -200,6 +212,7 @@ function onNavigate() {
   const route = currentRoute();
   filters.view = route === 'chuong-trinh' ? 'curriculum' : 'student';
   setMenu(false);
+  studentProfile.closeEditor();
   drawPage(Boolean(location.hash));
 }
 
