@@ -2,7 +2,7 @@
 
 // Tạo tệp Excel ngay trong trình duyệt. Chuỗi luôn là văn bản, kể cả khi bắt đầu bằng "=".
 function downloadWorkbook(rows, english) {
-  const title = english ? "DEMO – SAMPLE DATA" : "BẢN MÔ PHỎNG – DỮ LIỆU MẪU";
+  const title = english ? "SIMULATION – SAMPLE DATA" : "BẢN MÔ PHỎNG – DỮ LIỆU MẪU";
   const name = english ? "Sample results" : "Kết quả mẫu";
   const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const ns = "http://schemas.openxmlformats.org/";

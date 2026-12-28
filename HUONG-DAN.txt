@@ -4,7 +4,7 @@ Bài thực hành giao diện web ngoại tuyến
 Cách chạy
 
 1. Giải nén toàn bộ thư mục. Giữ thư mục assets cùng cấp với hai tệp HTML.
-2. Mở login.html bằng Chrome hoặc Edge. Chọn “Đăng nhập bản mô phỏng”.
+2. Mở login.html bằng Chrome hoặc Edge. Chọn “Xem cổng thông tin”.
    Có thể mở thẳng index.html để vào phần thông báo.
 3. Chọn “Tra cứu thông tin” → “Kết quả học tập”. Thử lọc năm học, học kỳ,
    hệ điểm, chuyển chế độ xem và bấm biểu tượng ở cột “Chi tiết”.
@@ -13,15 +13,16 @@ Cách chạy
 
 Phạm vi
 
-• Không cần máy chủ hay kết nối mạng. Trang minh họa dùng SV-DEMO,
+• Không cần máy chủ hay kết nối mạng. Trang dùng tài khoản mẫu,
   không tiếp nhận mật khẩu hoặc đăng nhập vào hệ thống trường.
 • Bố cục, ảnh, phông biểu tượng và tiêu đề thông báo dựa trên tài nguyên
   trang student.ueh.edu.vn và bản HTML đã lưu. Danh sách thông báo chỉ
   có tiêu đề, ngày gửi và trạng thái đã đọc. Tên người gửi đã được ẩn.
 • Màn hình đăng nhập dựa trên ảnh tham khảo. Các lựa chọn email và
   MS Teams chỉ minh họa hình thức hiển thị.
-• Bảy học phần lấy từ bộ dữ liệu thực hành demo-bang-diem. Điểm tổng kết
-  mẫu dùng trọng số 40% giữa kỳ và 60% cuối kỳ. Bản in và tệp Excel đều
-  có nhãn dữ liệu mẫu.
+• Bốn môn học kỳ cuối năm 2026 dùng điểm tổng kết nhập sẵn. Chọn năm
+  2026 và “Học kỳ cuối” để xem riêng bốn môn và điểm trung bình học kỳ.
+  Các học phần LAB vẫn tính 40% giữa kỳ và 60% cuối kỳ.
+• Bản in và tệp Excel đều có nhãn dữ liệu mẫu.
 • Các dịch vụ ngoài những màn hình đã lưu chỉ có mục trong menu.
   Chuyển ngôn ngữ thay đổi giao diện, giữ nguyên nội dung thông báo gốc.

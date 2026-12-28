@@ -1,22 +1,35 @@
 "use strict";
 
-// Học phần, điểm và cách tính của demo-bang-diem, không phải bảng điểm của sinh viên.
+// Dữ liệu thực hành. Chỉ tính theo trọng số khi có đủ hai điểm thành phần.
+function weightedMarks(mid, end) {
+  return {mid, end, total: Math.round(mid * 4 + end * 6) / 10};
+}
+
 const semesters = [
   {
     year: 2025, term: 'HKC',
     courses: [
-      ['LAB101', 'Thiết kế tương tác', 'Interaction Design', 3, 7.4, 8.8],
-      ['LAB102', 'Kể chuyện bằng dữ liệu', 'Data Storytelling', 3, 6.7, 8.1],
-      ['LAB103', 'Truyền thông số', 'Digital Communication', 2, 8.6, 9.2],
-      ['LAB104', 'Tư duy hệ thống', 'Systems Thinking', 3, 7.0, 8.4]
+      ['LAB101', 'Thiết kế tương tác', 'Interaction Design', 3, weightedMarks(7.4, 8.8)],
+      ['LAB102', 'Kể chuyện bằng dữ liệu', 'Data Storytelling', 3, weightedMarks(6.7, 8.1)],
+      ['LAB103', 'Truyền thông số', 'Digital Communication', 2, weightedMarks(8.6, 9.2)],
+      ['LAB104', 'Tư duy hệ thống', 'Systems Thinking', 3, weightedMarks(7.0, 8.4)]
     ]
   },
   {
     year: 2026, term: 'HKD',
     courses: [
-      ['LAB201', 'Thiết kế dịch vụ', 'Service Design', 3, 8.2, 9.4],
-      ['LAB202', 'Kỹ thuật trình bày', 'Presentation Skills', 2, 7.9, 8.7],
-      ['LAB203', 'Quản lý dự án số', 'Digital Project Management', 4, 6.6, 7.8]
+      ['LAB201', 'Thiết kế dịch vụ', 'Service Design', 3, weightedMarks(8.2, 9.4)],
+      ['LAB202', 'Kỹ thuật trình bày', 'Presentation Skills', 2, weightedMarks(7.9, 8.7)],
+      ['LAB203', 'Quản lý dự án số', 'Digital Project Management', 4, weightedMarks(6.6, 7.8)]
+    ]
+  },
+  {
+    year: 2026, term: 'HKC',
+    courses: [
+      ['ACC507204', 'Kế toán tài chính căn bản', 'Fundamentals of Financial Accounting', 3, {total: 9.0}],
+      ['ACC507205', 'Thông tin chi phí phục vụ ra quyết định', 'Cost Information for Decision Making', 3, {mid: 8.5, total: 9.3}],
+      ['FIN505043', 'Tài chính doanh nghiệp', 'Corporate Finance', 3, {mid: 8.5, total: 9.3}],
+      ['MAN502281', 'Phương pháp nghiên cứu (COB)', 'Research Methods (COB)', 3, {mid: 8.0, total: 8.3}]
     ]
   }
 ];
@@ -34,8 +47,7 @@ const filters = {year: '0', term: '0', scale: '10', view: 'student'};
 const gradeBands = [[9,'A+',4], [8.5,'A',4], [8,'B+',3.5], [7,'B',3],
   [6.5,'C+',2.5], [5.5,'C',2], [5,'D+',1.5], [4,'D',1], [0,'F',0]];
 
-function getCourse([code, vi, en, credits, mid, end]) {
-  const total = Math.round(mid * 4 + end * 6) / 10;
+function getCourse([code, vi, en, credits, {mid, end, total}]) {
   const [, letter, points] = gradeBands.find(([minimum]) => total >= minimum);
   return {code, name: t(vi, en), credits, mid, end, letter, total, points, passed: total >= 4};
 }
@@ -177,7 +189,7 @@ function renderResults() {
   $('#results').innerHTML = visible.length ? `${curriculum ? '' : key}
     <div class="table-viewport" tabindex="0" role="region" aria-label="${t('Bảng điểm mẫu', 'Sample grades')}">
       <table class="table-hover ${curriculum ? 'table table-bordered curriculum' : 'marks-table'}">
-        <caption class="data-caption">${t('Bản mô phỏng · Dữ liệu mẫu', 'Demo · Sample data')}</caption>
+        <caption class="data-caption">${t('Bản mô phỏng · Dữ liệu mẫu', 'Simulation · Sample data')}</caption>
         <thead>${headings}</thead><tbody>${curriculum ? curriculumRows(visible) : studentRows(visible)}</tbody>
       </table>
     </div>` : `<div class="alert alert-info">${t('Không có học phần mẫu trong kỳ đã chọn.', 'No sample courses match this selection.')}</div>`;
@@ -186,15 +198,15 @@ function renderResults() {
 function showCourse(code) {
   const c = semesters.flatMap(s => s.courses).map(getCourse).find(course => course.code === code);
   if (!c) return;
-  const items = [
-    [t('Giữa kỳ', 'Midterm'), '40%', score(c.mid)],
-    [t('Cuối kỳ', 'Final'), '60%', score(c.end)],
-    [t('Tổng kết', 'Total'), '100%', `${score(c.total)} (${c.letter})`]
-  ];
+  const items = [];
+  const showWeights = c.end != null;
+  if (c.mid != null) items.push([t('Thi giữa học phần', 'Midterm exam'), '40%', score(c.mid)]);
+  if (c.end != null) items.push([t('Thi cuối học phần', 'Final exam'), '60%', score(c.end)]);
+  items.push([t('Tổng kết', 'Total'), '100%', `${score(c.total)} (${c.letter})`]);
   openDetail(t('Chi tiết điểm học phần', 'Course results'), `<p><b>${c.code} – ${c.name}</b></p>
     <table class="table table-bordered">
-      <thead><tr><th>${t('Thành phần', 'Assessment')}</th><th>${t('Trọng số', 'Weight')}</th><th>${t('Điểm', 'Score')}</th></tr></thead>
-      <tbody>${items.map(([part, weight, value]) => `<tr><td>${part}</td><td class="text-center">${weight}</td><td class="text-center">${value}</td></tr>`).join('')}</tbody>
+      <thead><tr><th>${t('Thành phần', 'Assessment')}</th>${showWeights ? `<th>${t('Trọng số', 'Weight')}</th>` : ''}<th>${t('Điểm', 'Score')}</th></tr></thead>
+      <tbody>${items.map(([part, weight, value]) => `<tr><td>${part}</td>${showWeights ? `<td class="text-center">${weight}</td>` : ''}<td class="text-center">${value}</td></tr>`).join('')}</tbody>
     </table>`);
 }
 

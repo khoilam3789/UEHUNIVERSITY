@@ -6,7 +6,6 @@ function renderPreview(en) {
       <div class="ap-content">
         <div class="ap-header">
           <img src="assets/mainheader.png" width="69" height="45" alt="UEH University">
-          <span class="ap-tag">${t('Bản mô phỏng', 'Demo')}</span>
           <div class="ap-languages" role="group" aria-label="${t('Ngôn ngữ', 'Language')}">
             <button type="button" data-language="vi" aria-pressed="${!en}" aria-label="Tiếng Việt" title="Tiếng Việt">
               <svg viewBox="0 0 30 20" aria-hidden="true">
@@ -31,11 +30,10 @@ function renderPreview(en) {
           <div class="ap-panel">
         <h1>${t('Xác minh tài khoản UEH', 'UEH account verification')}</h1>
         <p class="ap-subtitle">${t('Dành cho người học UEH', 'For UEH students')}</p>
-        <p class="ap-note">${t('Bài tập giao diện · Không phải trang đăng nhập chính thức', 'Interface exercise · Unofficial preview')}</p>
+        <p class="ap-note">${t('Bài tập giao diện · Không phải trang đăng nhập chính thức', 'UI exercise · Not an official sign-in page')}</p>
 
         <div class="ap-field">
           <span>${t('Tài khoản sinh viên', 'Student account')}</span>
-          <span>SV-DEMO</span>
         </div>
         <div class="ap-field">
           <span>${t('Mật khẩu', 'Password')}</span>
@@ -43,17 +41,7 @@ function renderPreview(en) {
         </div>
         <div class="ap-remember"><span aria-hidden="true">✓</span>${t('Tài khoản mẫu đã được chọn', 'Sample account selected')}</div>
 
-        <div class="ap-offline">
-          <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22c-5-3-8-6.5-8-12V5l8-3 8 3v5c0 5.5-3 9-8 12Z"/>
-            <path d="M9 11v-1a3 3 0 1 1 6 0v1M8.5 11h7v5h-7z"/>
-          </svg>
-          <div>
-            <strong>${t('Bản xem trước ngoại tuyến', 'Offline preview')}</strong>
-            <span>${t('Không thu thập thông tin đăng nhập', 'No sign-in details collected')}</span>
-          </div>
-        </div>
-        <a class="ap-enter" href="index.html${en ? '?lang=en' : ''}" >${t('Đăng nhập bản mô phỏng', 'Enter the demo')}</a>
+        <a class="ap-enter" href="index.html${en ? '?lang=en' : ''}">${t('Xem cổng thông tin', 'View student portal')}</a>
 
         <p class="ap-divider">${t('Các hình thức đăng nhập minh họa', 'Illustrated sign-in methods')}</p>
         <div class="ap-method ap-email">
@@ -77,17 +65,17 @@ function renderPreview(en) {
     </div>`;
 }
 
-function showLoginDemo(english) {
+function showLogin(english) {
   document.documentElement.lang = english ? 'en' : 'vi';
-  document.title = english ? 'Sign in · Offline demo' : 'Đăng nhập · Bản mô phỏng ngoại tuyến';
+  document.title = english ? 'Sign in · UI exercise' : 'Đăng nhập · Bài tập giao diện';
   document.getElementById('preview').innerHTML = renderPreview(english);
 }
 
 document.getElementById('preview').addEventListener('click', event => {
   const option = event.target.closest('button[data-language]');
   if (option) {
-    showLoginDemo(option.dataset.language === 'en');
+    showLogin(option.dataset.language === 'en');
     document.querySelector('[aria-pressed="true"]').focus();
   }
 });
-showLoginDemo(new URLSearchParams(location.search).get('lang') === 'en');
+showLogin(new URLSearchParams(location.search).get('lang') === 'en');

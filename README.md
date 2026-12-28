@@ -13,7 +13,7 @@ Mở [index.html](index.html) để vào trang thông báo hoặc [login.html](l
 
 ## Dữ liệu và tài nguyên
 
-Bảy học phần minh họa sử dụng dữ liệu thực hành, không liên kết với hồ sơ sinh viên. Màn hình tài khoản dùng nhãn SV-DEMO, không có biểu mẫu thu mật khẩu. Các dịch vụ cần kết nối với trường chỉ được minh họa trong menu.
+Bảng điểm dùng dữ liệu mẫu, không liên kết với hồ sơ sinh viên. Bốn môn học kỳ cuối năm 2026 dùng điểm tổng kết nhập sẵn. Phần chi tiết chỉ hiển thị các điểm đã có. Trang sử dụng tài khoản mẫu và không có biểu mẫu thu mật khẩu. Các dịch vụ cần kết nối với trường chỉ được minh họa trong menu.
 
 Bố cục, logo, hình ảnh, phông biểu tượng và CSS dựa trên tài nguyên của cổng đào tạo UEH. Bootstrap 3.3.5 và các tài nguyên bên thứ ba giữ quyền tác giả của chủ sở hữu tương ứng.
 

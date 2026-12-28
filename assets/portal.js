@@ -51,7 +51,7 @@ const sections = [
 const available = new Set(['thong-bao','ket-qua-hoc-tap','chuong-trinh']);
 const currentRoute = () => available.has(location.hash.slice(1)) ? location.hash.slice(1) : 'thong-bao';
 const unreadCount = () => notices.filter(n => !n.read).length;
-const label = () => t('Bản mô phỏng · Dữ liệu mẫu', 'Demo · Sample data');
+const label = () => t('Bản mô phỏng · Dữ liệu mẫu', 'Simulation · Sample data');
 
 function menuLink(id, name) {
   if (id === 'xac-minh') return `<a href="login.html${english ? '?lang=en' : ''}">${name}</a>`;
@@ -73,7 +73,7 @@ function drawNavigation() {
     </ul>
     <ul class="nav navbar-nav navbar-right"><li class="dropdown stylecolor">
       <a href="#tai-khoan" id="account" class="stylecolor" aria-expanded="false" aria-controls="account-list">
-        <span>SV-DEMO | ${t('Sinh viên mẫu', 'Demo student')}</span> <span class="caret"></span>
+        <span>${t('Sinh viên mẫu', 'Sample student')}</span> <span class="caret"></span>
       </a>
       <ul id="account-list" class="dropdown-menu stylecolor">
         <li>${menuLink('ThongTin', t('Thông tin','Information'))}</li>
@@ -106,12 +106,12 @@ function drawNavigation() {
   $('#ddlCulture').setAttribute('aria-label', t('Ngôn ngữ', 'Language'));
   $('#ddlCulture').value = english ? 'en' : 'vi';
   $('#skip').textContent = t('Đến nội dung chính','Skip to content');
-  $('#demo-label').textContent = t('Bài tập giao diện · Dữ liệu mẫu', 'Interface demo · Sample data');
+  $('#demo-label').textContent = t('Bài tập giao diện · Dữ liệu mẫu', 'UI exercise · Sample data');
   $('#address').textContent = t('Trụ sở: 59C Nguyễn Đình Chiểu, Phường Xuân Hòa, TP. Hồ Chí Minh',
     'Address: 59C Nguyễn Đình Chiểu, Xuân Hòa Ward, Ho Chi Minh City');
   $('#phone').textContent = t('Điện thoại: ', 'Telephone: ') + '028 7306 1976';
   $('#preview-link').href = english ? 'login.html?lang=en' : 'login.html';
-  $('#preview-link').textContent = t('Trang đăng nhập mẫu','Demo sign-in page');
+  $('#preview-link').textContent = t('Trang đăng nhập mẫu','Sample sign-in page');
 }
 
 function noticePage() {
@@ -149,7 +149,7 @@ function openInfo(link) {
     'This service needs the university system and is not included in the saved pages.');
   switch (link.dataset.info) {
     case 'ThongTin':
-      message = t('SV-DEMO | Sinh viên mẫu', 'SV-DEMO | Demo student');
+      message = t('Sinh viên mẫu', 'Sample student');
       break;
     case 'HocPhan':
       message = semesters.flatMap(s => s.courses).map(getCourse).map(c =>
@@ -185,7 +185,7 @@ function goToContent() {
 function drawPage(navigate = false) {
   if (modal.open) modal.close();
   document.documentElement.lang = english ? 'en' : 'vi';
-  document.title = t('Cổng thông tin Đào tạo · Bản mô phỏng', 'Student portal · Demo');
+  document.title = t('Cổng thông tin Đào tạo · Bản mô phỏng', 'Student portal · Sample data');
   const route = currentRoute();
   drawNavigation();
   const home = route === 'thong-bao';
