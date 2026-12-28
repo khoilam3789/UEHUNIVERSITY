@@ -156,8 +156,9 @@ function openInfo(link) {
     'This service is only available on the university portal.');
   switch (link.dataset.info) {
     case 'HocPhan':
-      message = semesters.flatMap(s => s.courses).map(getCourse).map(c =>
-        `<p><b>${c.code}</b> · ${c.name} (${c.credits} ${t('tín chỉ','credits')})</p>`).join('');
+      message = semesters.map(s => `<h5><b>${s.term} ${s.year}</b></h5>` +
+        s.courses.map(getCourse).map(c =>
+          `<p><b>${c.code}</b> · ${c.name} (${c.credits} ${t('tín chỉ','credits')})</p>`).join('')).join('<hr>');
       break;
     case 'HoTro':
       message = t('Chọn “Thông báo” để xem danh sách. Trong “Kết quả học tập”, chọn năm học, học kỳ hoặc hệ điểm rồi bấm biểu tượng ở cột Chi tiết để xem điểm thành phần.',
@@ -252,7 +253,7 @@ document.addEventListener('click', event => {
   } else if (data.notice !== undefined) {
     openNotice(target);
   } else if (data.course) {
-    showCourse(data.course);
+    showCourse(data.course, data.semester);
   } else if (target.id === 'print') {
     window.print();
   } else if (target.id === 'export') {

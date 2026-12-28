@@ -106,14 +106,45 @@ body:has(dialog[open]) { overflow: hidden; }
 .marks-table .term-row { background: #c7d6f3; color: blue; font-weight: bold; }
 .marks-table .summary-row { background: #f7eedf; font-weight: bold; }
 .marks-table .summary-row td { vertical-align: top; }
-.curriculum { min-width: 700px; }
+.curriculum { min-width: 790px; }
 .curriculum .course-row td { text-align: center; vertical-align: middle; }
 .curriculum .course-row td:nth-child(3) { text-align: left; }
 .curriculum .group-row td { padding-left: 30px !important; font-weight: bold; }
 .curriculum .term-row td { font-weight: bold; }
 .detail-btn { padding: 0 5px; }
 .detail-btn:hover { background-color: #e6f6fb; }
-#results .data-caption { padding: 3px 0 6px; color: #774120; font-size: 12px; font-weight: 700; caption-side: top; }
+#results .data-caption { padding: 5px 0 8px; color: #774120; font-size: 13px; font-weight: 700; caption-side: top; }
+#results .grade-source { color: #774120; white-space: nowrap; font-size: 12px; font-weight: bold; }
+.grade-note { font-size: 13px; margin-bottom: 4px; }
+.grade-note strong { color: #ac1818; }
+@media screen and (max-width: 699px) {
+  .marks-table, .marks-table tbody, .marks-table caption,
+  .marks-table .term-row, .marks-table .summary-row { display: block; min-width: 0; }
+  .marks-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .marks-table .term-row td, .marks-table .summary-row td { display: block; border: 0; }
+  .marks-table .summary-row td + td { padding-top: 0 !important; }
+  .marks-table .term-row td:empty, .marks-table .summary-row td:empty { display: none; }
+  .marks-table .course-row {
+    display: grid;
+    grid-template-columns: 25px 77px minmax(38px, 1fr) 39px 29px 24px 34px;
+    grid-template-areas: "num code credits note note note detail" "name name name score grade status detail";
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid #d7dfe1;
+  }
+  .marks-table .course-row td { border: 0; }
+  .marks-table .course-row td:nth-child(1) { grid-area: num; color: #526169; }
+  .marks-table .course-row td:nth-child(2) { grid-area: code; text-align: left; }
+  .marks-table .course-row td:nth-child(3) { grid-area: name; width: auto; padding-left: 7px !important; }
+  .marks-table .course-row td:nth-child(4) { grid-area: credits; text-align: left; color: #526169; }
+  .marks-table .course-row td[data-unit]::after { content: " " attr(data-unit); }
+  .marks-table .course-row td:nth-child(5) { grid-area: score; font-weight: bold; font-size: 15px; }
+  .marks-table .course-row td:nth-child(6) { grid-area: grade; font-weight: bold; }
+  .marks-table .course-row td:nth-child(7) { grid-area: status; }
+  .marks-table .grade-source { grid-area: note; }
+  .marks-table .course-row td:last-child { grid-area: detail; }
+  .marks-table .detail-btn { min-height: 40px; }
+}
 #page .aux-table { margin-top: 12px; }
 .link-back { display: none; }
 @media (max-width: 991px) {
@@ -149,5 +180,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .table-viewport table { min-width: 0; width: 100%; }
   #results .data-caption { font-size: 14px; }
   .marks-table, .curriculum { font-size: 11px; }
+  #results .grade-source { font-size: 10px; }
+  #results .term-row, #results .group-row { break-after: avoid; }
+  #results .summary-row { break-before: avoid; }
   tr { break-inside: avoid; }
 }

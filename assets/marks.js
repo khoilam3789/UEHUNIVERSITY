@@ -1,35 +1,64 @@
 "use strict";
 
-// Chỉ tính theo trọng số khi có đủ hai điểm thành phần.
-function weightedMarks(mid, end) {
-  return {mid, end, total: Math.round(mid * 4 + end * 6) / 10};
-}
-
+// Mỗi dòng gồm mã, tên Việt/Anh, số tín chỉ và dữ liệu điểm (nếu có).
+// Giữ riêng điểm trong bảng và điểm mô phỏng để đối chiếu trong phần chi tiết.
 const semesters = [
   {
-    year: 2025, term: 'HKC',
+    year: 2025, term: 'HKC', conduct: 57,
     courses: [
-      ['LAB101', 'Thiết kế tương tác', 'Interaction Design', 3, weightedMarks(7.4, 8.8)],
-      ['LAB102', 'Kể chuyện bằng dữ liệu', 'Data Storytelling', 3, weightedMarks(6.7, 8.1)],
-      ['LAB103', 'Truyền thông số', 'Digital Communication', 2, weightedMarks(8.6, 9.2)],
-      ['LAB104', 'Tư duy hệ thống', 'Systems Thinking', 3, weightedMarks(7.0, 8.4)]
+      ['ADM535018', 'Sinh hoạt lớp hk1.1[1]', 'Class meeting hk1.1[1]', 0, {conditional: true}],
+      ['ADM535019', 'Sinh hoạt lớp hk1.2[2]', 'Class meeting hk1.2[2]', 0, {conditional: true}],
+      ['ECO501097', 'Kinh tế vi mô', 'Microeconomics', 3, {total: 6.3}],
+      ['ENG513154', 'Tiếng Anh tổng quát', 'General English', 4, {total: 6.7}],
+      ['INS536001', 'Phí Bảo hiểm Y tế và tai nạn', 'Health and accident insurance fee', 0, {conditional: true}],
+      ['LAW511070', 'Luật kinh doanh', 'Business Law', 3, {total: 9.0}],
+      ['MAT508133', 'Toán ứng dụng', 'Applied Mathematics', 3, {total: 8.1}],
+      ['TEC550062', 'Tư duy thiết kế', 'Design Thinking', 2, {total: 8.2}]
     ]
   },
   {
-    year: 2026, term: 'HKD',
+    year: 2026, term: 'HKD', conduct: 55,
     courses: [
-      ['LAB201', 'Thiết kế dịch vụ', 'Service Design', 3, weightedMarks(8.2, 9.4)],
-      ['LAB202', 'Kỹ thuật trình bày', 'Presentation Skills', 2, weightedMarks(7.9, 8.7)],
-      ['LAB203', 'Quản lý dự án số', 'Digital Project Management', 4, weightedMarks(6.6, 7.8)]
+      ['ACC507069', 'Nguyên lý kế toán', 'Principles of Accounting', 3, {total: 7.4}],
+      ['ADM535020', 'Sinh hoạt lớp hk2.1[3]', 'Class meeting hk2.1[3]', 0, {conditional: true}],
+      ['BUS503272', 'Nhập môn tâm lý học', 'Introduction to Psychology', 2, {total: 7.5}],
+      ['ECO501098', 'Kinh tế vĩ mô', 'Macroeconomics', 3, {total: 7.6}],
+      ['ECO501222', 'Phát triển bền vững', 'Sustainable Development', 2, {total: 9.5}],
+      ['ENG513197', 'Tiếng Anh lĩnh vực Kinh doanh (HP1)', 'Business English (Part 1)', 3, {total: 9.2}],
+      ['INS536002', 'Phí bảo hiểm y tế', 'Health insurance fee', 0, {conditional: true}],
+      ['MAT508135', 'Thống kê ứng dụng', 'Applied Statistics', 3, {total: 7.3}],
+      ['PHI510023', 'Triết học Mác LêNin', 'Marxist-Leninist Philosophy', 3, {total: 7.3}],
+      ['PHY514001', 'GDTC1 - Bóng bàn CB', 'Physical Education 1 - Basic Table Tennis', 1, {conditional: true, total: 9.4}],
+      ['PHY514007', 'GDTC2 - Bóng bàn NC', 'Physical Education 2 - Advanced Table Tennis', 2, {conditional: true, total: 9.4}],
+      ['SDE599001', 'Giáo dục quốc phòng - an ninh', 'National Defence and Security Education', 5, {conditional: true}]
     ]
   },
   {
     year: 2026, term: 'HKC',
     courses: [
-      ['ACC507204', 'Kế toán tài chính căn bản', 'Fundamentals of Financial Accounting', 3, {total: 9.0}],
-      ['ACC507205', 'Thông tin chi phí phục vụ ra quyết định', 'Cost Information for Decision Making', 3, {mid: 8.5, total: 9.3}],
-      ['FIN505043', 'Tài chính doanh nghiệp', 'Corporate Finance', 3, {mid: 8.5, total: 9.3}],
-      ['MAN502281', 'Phương pháp nghiên cứu (COB)', 'Research Methods (COB)', 3, {mid: 8.0, total: 8.3}]
+      ['ACC507204', 'Kế toán tài chính căn bản', 'Fundamentals of Financial Accounting', 3, {total: 6.6, simulated: {total: 9.0}}],
+      ['ACC507205', 'Thông tin chi phí phục vụ ra quyết định', 'Cost Information for Decision Making', 3, {mid: 2.6, total: 6.3, simulated: {mid: 8.5, total: 9.3}}],
+      ['ADM535021', 'Sinh hoạt lớp hk3.1[4]', 'Class meeting hk3.1[4]', 0, {conditional: true}],
+      ['ENG513198', 'Tiếng Anh lĩnh vực Kinh doanh (HP2)', 'Business English (Part 2)', 3],
+      ['FIN505043', 'Tài chính doanh nghiệp', 'Corporate Finance', 3, {mid: 6.0, total: 8.0, simulated: {mid: 8.5, total: 9.3}}],
+      ['MAN502281', 'Phương pháp nghiên cứu (COB)', 'Research Methods (COB)', 3, {mid: 3.4, total: 6.0, simulated: {mid: 8.0, total: 8.3}}],
+      ['POL510024', 'Kinh tế chính trị Mác LêNin', 'Marxist-Leninist Political Economy', 2, {total: 6.8}],
+      ['POL510025', 'Chủ nghĩa xã hội khoa học', 'Scientific Socialism', 2],
+      ['TAX504052', 'Hệ thống thuế Việt Nam', 'Vietnamese Tax System', 3, {total: 9.6}]
+    ]
+  },
+  {
+    year: 2027, term: 'HKD',
+    courses: [
+      ['ACC507155', 'Hệ thống thông tin kế toán', 'Accounting Information Systems', 3],
+      ['ACC507156', 'Phân tích báo cáo tài chính', 'Financial Statement Analysis', 3],
+      ['ACC507157', 'Kiểm toán căn bản', 'Auditing Fundamentals', 3],
+      ['ACC507162', 'Kiểm toán báo cáo tài chính', 'Financial Statement Auditing', 3],
+      ['ACC507207', 'Kế toán tài chính theo IFRS', 'Financial Accounting under IFRS', 3],
+      ['ACC507208', 'Kế toán quản trị', 'Management Accounting', 3],
+      ['ACC507210', 'Kế toán tài chính Việt Nam', 'Vietnamese Financial Accounting', 3],
+      ['ADM535022', 'Sinh hoạt lớp hk4.1[5]', 'Class meeting hk4.1[5]', 0, {conditional: true}],
+      ['INS536002', 'Phí bảo hiểm y tế', 'Health insurance fee', 0, {conditional: true}]
     ]
   }
 ];
@@ -44,13 +73,24 @@ const gradeKey = [
   ['Điểm chuyển đạt', 'Transferred pass', 'P']
 ];
 const filters = {year: '0', term: '0', scale: '10', view: 'student'};
-const gradeNotice = () => t('Điểm tự nhập · Không có giá trị xác nhận', 'Self-reported grades · Unofficial');
+const gradeNotice = () => t('Bảng điểm mô phỏng · Không có giá trị xác nhận', 'Simulated grades · Unofficial');
 const gradeBands = [[9,'A+',4], [8.5,'A',4], [8,'B+',3.5], [7,'B',3],
   [6.5,'C+',2.5], [5.5,'C',2], [5,'D+',1.5], [4,'D',1], [0,'F',0]];
 
-function getCourse([code, vi, en, credits, {mid, end, total}]) {
+function gradeFor(total) {
+  if (!Number.isFinite(total)) return {letter: '', points: null, passed: null};
   const [, letter, points] = gradeBands.find(([minimum]) => total >= minimum);
-  return {code, name: t(vi, en), credits, mid, end, letter, total, points, passed: total >= 4};
+  return {letter, points, passed: total >= 4};
+}
+
+function getCourse([code, vi, en, credits, data = {}]) {
+  const {conditional = false, simulated} = data;
+  const {mid, total} = simulated ?? data;
+  return {
+    code, name: t(vi, en) + (conditional ? ' *' : ''), credits, conditional,
+    mid, total, ...gradeFor(total),
+    original: simulated ? data : null
+  };
 }
 
 function matchingSemesters() {
@@ -60,6 +100,7 @@ function matchingSemesters() {
 }
 
 function score(n, precision = 1) {
+  if (!Number.isFinite(n)) return '';
   return n.toLocaleString(english ? 'en-US' : 'vi-VN',
     {minimumFractionDigits: precision, maximumFractionDigits: precision});
 }
@@ -105,6 +146,8 @@ function marksPage() {
   </div>
   <hr class="hr-5"><div class="clearfix"></div>
   <div id="results" aria-live="polite"></div>
+  <p class="grade-note"><strong>*</strong> ${t('Môn điều kiện không tính vào điểm trung bình. Ô trống là học phần chưa có điểm.',
+    'Courses marked with an asterisk are excluded from averages. Blank scores are pending.')}</p>
   <details id="grade-key" class="smallTxt">
     <summary>${t('Ký hiệu điểm', 'Grade key')}</summary>
     <p>${statusIcon(true)} ${statusText(true)} &nbsp; ${statusIcon(false)} ${statusText(false)}</p>
@@ -116,35 +159,58 @@ function marksPage() {
 }
 
 function statusText(passed) {
+  if (passed == null) return '';
   return passed ? t('Học phần đậu', 'Passed') : t('Học phần rớt', 'Failed');
 }
 
 function statusIcon(passed) {
+  if (passed == null) return '';
   const name = statusText(passed);
   return `<img width="15" src="assets/${passed ? 'Dau' : 'Rot'}.png" alt="${name}" title="${name}">`;
 }
 
-function rowDetail(course) {
-  const text = `${t('Chi tiết', 'Details')} – ${course.name}`;
+function rowDetail(course, semester) {
+  const text = `${t('Chi tiết', 'Details')} – ${course.name} (${semester.term} ${semester.year})`;
   return `<td class="hidden-print">
-    <button type="button" class="detail-btn" aria-label="${text}" title="${text}" data-course="${course.code}">
+    <button type="button" class="detail-btn" aria-label="${text}" title="${text}"
+      data-course="${course.code}" data-semester="${semester.year}-${semester.term}">
       <img width="17" src="assets/detail.png" alt="">
     </button>
   </td>`;
 }
 
-function semesterSummary(items, cumulative, field) {
+function semesterSummary(items, cumulative, field, conduct) {
   const credits = rows => rows.reduce((sum, row) => sum + row.credits, 0);
   const earned = rows => credits(rows.filter(c => c.passed));
-  const average = rows => score(rows.reduce((sum, row) => sum + row[field] * row.credits, 0) / credits(rows), 2);
+  const average = rows => {
+    const weight = credits(rows);
+    if (!weight) return '';
+    return score(rows.reduce((sum, row) => sum + row[field] * row.credits, 0) / weight, 2);
+  };
   return `<tr class="summary-row"><td colspan="3">
-      - ${t('ĐVHT Đạt Học Kỳ', 'Credits earned this term')}: ${earned(items)}<br>
+      - ${t('ĐVHT Đạt Học Kỳ', 'Credits earned this term')}: ${items.length ? earned(items) : ''}<br>
       - ${t('Điểm TB Học Kỳ', 'Term average')}: ${average(items)}<br>
-      - ${t('Điểm Rèn Luyện HK', 'Conduct score')}: —
-    </td><td colspan="4">
+      - ${t('Điểm Rèn Luyện HK', 'Conduct score')}: ${score(conduct, 2)}
+    </td><td colspan="5">
       - ${t('Tổng số ĐVHT Tlũy/Số ĐK', 'Credits earned / registered')}: ${earned(cumulative)}/${credits(cumulative)}<br>
       - ${t('Điểm TB chung', 'Overall average')}: ${average(cumulative)}
     </td><td class="hidden-print"></td></tr>`;
+}
+
+function courseNote(course) {
+  return course.original ? t('Mô phỏng', 'Simulated') : '';
+}
+
+function courseRows(semester, courses, curriculum) {
+  const field = filters.scale === '10' ? 'total' : 'points';
+  return courses.map((c, i) => `<tr class="course-row">
+    <td>${i + 1}</td><td>${c.code}</td><td>${c.name}</td><td data-unit="${t('TC','cr.')}">${c.credits}</td>
+    ${curriculum
+      ? `<td></td><td>${score(c.total)}</td><td>${score(c.points)}</td>`
+      : `<td>${score(c[field])}</td>`}
+    <td>${c.letter}</td><td>${statusIcon(c.passed)}</td>
+    <td class="grade-source">${courseNote(c)}</td>${rowDetail(c, semester)}
+  </tr>`).join('');
 }
 
 function studentRows(visible) {
@@ -152,24 +218,20 @@ function studentRows(visible) {
   const accumulated = [];
   return semesters.map(s => {
     const courses = s.courses.map(getCourse);
-    accumulated.push(...courses);
+    // Bộ lọc chỉ đổi các kỳ hiển thị, không làm mất điểm tích lũy từ kỳ trước.
+    const counted = courses.filter(c => !c.conditional && Number.isFinite(c.total));
+    accumulated.push(...counted);
     if (!visible.includes(s)) return '';
-    return `<tr class="term-row"><td colspan="7">${t('Năm học', 'Year')}: ${s.year} - ${t('Học kỳ', 'Term')}: ${s.term}</td><td class="hidden-print"></td></tr>
-      ${courses.map((c, i) => `<tr class="course-row">
-        <td>${i + 1}</td><td>${c.code}</td><td>${c.name}</td><td>${c.credits}</td>
-        <td>${score(c[field])}</td><td>${c.letter}</td><td>${statusIcon(c.passed)}</td>
-        ${rowDetail(c)}</tr>`).join('')}
-      ${semesterSummary(courses, accumulated, field)}`;
+    return `<tr class="term-row"><td colspan="8">${t('Năm học', 'Year')}: ${s.year} - ${t('Học kỳ', 'Term')}: ${s.term}</td><td class="hidden-print"></td></tr>
+      ${courseRows(s, courses, false)}
+      ${semesterSummary(counted, accumulated, field, s.conduct)}`;
   }).join('');
 }
 
 function curriculumRows(visible) {
-  return visible.map(s => `<tr class="term-row"><td colspan="9">${s.year} / ${s.term}</td><td class="hidden-print"></td></tr>
-    <tr class="group-row"><td colspan="9">${t('Bắt Buộc', 'Required')}</td><td class="hidden-print"></td></tr>
-    ${s.courses.map(getCourse).map((c,i) => `<tr class="course-row">
-      <td>${i+1}</td><td>${c.code}</td><td>${c.name}</td><td>${c.credits}</td><td></td>
-      <td>${score(c.total)}</td><td>${score(c.points)}</td><td>${c.letter}</td>
-      <td>${statusIcon(c.passed)}</td>${rowDetail(c)}</tr>`).join('')}`).join('');
+  return visible.map(s => `<tr class="term-row"><td colspan="10">${s.year} / ${s.term}</td><td class="hidden-print"></td></tr>
+    <tr class="group-row"><td colspan="10">${t('Bắt Buộc', 'Required')}</td><td class="hidden-print"></td></tr>
+    ${courseRows(s, s.courses.map(getCourse), true)}`).join('');
 }
 
 function renderResults() {
@@ -177,12 +239,12 @@ function renderResults() {
   const curriculum = filters.view === 'curriculum';
   const main = [t('STT','No.'),t('Mã LHP','Code'),t('Tên HP','Course'),t('Số TC','Credits')];
   const mark = t('Điểm','Score'), grade = t('Điểm chữ','Grade'), outcome = t('Kết quả','Result');
-  const detail = t('Chi tiết','Details');
+  const detail = t('Chi tiết','Details'), note = t('Ghi chú','Notes');
   const headings = curriculum
     ? `<tr>${[...main, t('Môn tương đương','Equivalent course')].map(x => `<th rowspan="2">${x}</th>`).join('')}
-      <th colspan="3">${t('Điểm số','Scores')}</th><th rowspan="2">${outcome}</th><th rowspan="2" class="hidden-print">${detail}</th>
+      <th colspan="3">${t('Điểm số','Scores')}</th><th rowspan="2">${outcome}</th><th rowspan="2">${note}</th><th rowspan="2" class="hidden-print">${detail}</th>
       </tr><tr><th>${mark}</th><th>${t('Điểm 4','4-point')}</th><th>${grade}</th></tr>`
-    : `<tr>${[...main, mark, grade, outcome].map(x => `<th>${x}</th>`).join('')}<th class="hidden-print">${detail}</th></tr>`;
+    : `<tr>${[...main, mark, grade, outcome, note].map(x => `<th>${x}</th>`).join('')}<th class="hidden-print">${detail}</th></tr>`;
   $('#export').disabled = !visible.length;
   $('#results').innerHTML = visible.length ? `
     <div class="table-viewport" tabindex="0" role="region" aria-label="${t('Bảng điểm', 'Grades')}">
@@ -193,28 +255,42 @@ function renderResults() {
     </div>` : `<div class="alert alert-info">${t('Không có học phần trong kỳ đã chọn.', 'No courses match this selection.')}</div>`;
 }
 
-function showCourse(code) {
-  const c = semesters.flatMap(s => s.courses).map(getCourse).find(course => course.code === code);
-  if (!c) return;
+function showCourse(code, semesterKey) {
+  const semester = semesters.find(s => `${s.year}-${s.term}` === semesterKey);
+  const row = semester?.courses.find(([id]) => id === code);
+  if (!row) return;
+  const course = getCourse(row);
+  const original = course.original;
+  const totalText = total => `${score(total)} (${gradeFor(total).letter})`;
   const items = [];
-  const showWeights = c.end != null;
-  if (c.mid != null) items.push([t('Thi giữa học phần', 'Midterm exam'), '40%', score(c.mid)]);
-  if (c.end != null) items.push([t('Thi cuối học phần', 'Final exam'), '60%', score(c.end)]);
-  items.push([t('Tổng kết', 'Total'), '100%', `${score(c.total)} (${c.letter})`]);
-  openDetail(t('Chi tiết điểm học phần', 'Course results'), `<p><b>${c.code} – ${c.name}</b></p>
-    <table class="table table-bordered">
-      <thead><tr><th>${t('Thành phần', 'Assessment')}</th>${showWeights ? `<th>${t('Trọng số', 'Weight')}</th>` : ''}<th>${t('Điểm', 'Score')}</th></tr></thead>
-      <tbody>${items.map(([part, weight, value]) => `<tr><td>${part}</td>${showWeights ? `<td class="text-center">${weight}</td>` : ''}<td class="text-center">${value}</td></tr>`).join('')}</tbody>
-    </table>`, gradeNotice());
+  if (course.mid != null) {
+    items.push([t('Thi giữa học phần', 'Midterm exam'), score(original?.mid), score(course.mid)]);
+  }
+  if (course.total != null) {
+    items.push([t('Tổng kết', 'Total'), original ? totalText(original.total) : '', totalText(course.total)]);
+  }
+  const details = items.length ? `<table class="table table-bordered">
+    <thead><tr><th>${t('Thành phần', 'Assessment')}</th>
+      ${original ? `<th>${t('Điểm trong bảng', 'Supplied grade')}</th><th>${t('Điểm mô phỏng', 'Simulated grade')}</th>`
+        : `<th>${t('Điểm', 'Score')}</th>`}</tr></thead>
+    <tbody>${items.map(([part, initial, value]) => `<tr><td>${part}</td>
+      ${original ? `<td class="text-center">${initial}</td>` : ''}
+      <td class="text-center">${value}</td></tr>`).join('')}</tbody>
+    </table>` : `<p>${t('Học phần này chưa có điểm.', 'No grade is available yet.')}</p>`;
+  openDetail(t('Chi tiết điểm học phần', 'Course results'),
+    `<p><b>${course.code} – ${course.name}</b> · ${semester.term} ${semester.year}</p>
+    ${details}${course.conditional ? `<p>${t('* Môn điều kiện, không tính điểm trung bình.', '* Excluded from averages.')}</p>` : ''}`,
+    gradeNotice());
 }
 
 function exportResults() {
   const both = filters.view === 'curriculum';
   const columns = both ? ['total', 'points'] : [filters.scale === '10' ? 'total' : 'points'];
   const header = [t('Năm học','Year'), t('Học kỳ','Term'), t('Mã LHP','Code'), t('Tên HP','Course'), t('Số TC','Credits'),
-    ...columns.map(field => `${t('Điểm','Score')} / ${field === 'total' ? 10 : 4}`), t('Điểm chữ','Grade'), t('Kết quả','Result')];
+    ...columns.map(field => `${t('Điểm','Score')} / ${field === 'total' ? 10 : 4}`), t('Điểm chữ','Grade'), t('Kết quả','Result'), t('Ghi chú','Notes')];
   const rows = matchingSemesters().flatMap(s => s.courses.map(getCourse).map(c =>
-    [s.year, s.term, c.code, c.name, c.credits, ...columns.map(key => c[key]), c.letter, statusText(c.passed)]));
+    [s.year, s.term, c.code, c.name, c.credits, ...columns.map(key => c[key]), c.letter, statusText(c.passed),
+      c.conditional ? t('Môn điều kiện, không tính vào điểm trung bình', 'Excluded from averages') : courseNote(c)]));
   downloadWorkbook([header, ...rows], english, gradeNotice());
 }
 

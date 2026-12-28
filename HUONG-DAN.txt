@@ -10,7 +10,8 @@ Cách chạy
    Các thay đổi thông tin liên lạc chỉ có hiệu lực đến khi tải lại trang.
 4. Chọn “Tra cứu thông tin” → “Kết quả học tập”. Thử lọc năm học, học kỳ,
    hệ điểm, chuyển chế độ xem và bấm biểu tượng ở cột “Chi tiết”.
-5. Trên điện thoại, cuộn ngang bảng điểm để xem các cột ở bên phải.
+5. Trên điện thoại, chế độ “Xem điểm SV” hiển thị tên môn và điểm cùng lúc.
+   Ở chế độ “Xem điểm theo CTĐT”, cuộn ngang để xem các cột bên phải.
    Nếu đã đăng nhập demo, chọn “Thoát” trong menu tài khoản để kết thúc phiên.
 
 Phạm vi
@@ -23,9 +24,10 @@ Phạm vi
   có tiêu đề, ngày gửi và trạng thái đã đọc. Tên người gửi đã được ẩn.
 • Màn hình đăng nhập dựa trên ảnh tham khảo. Các lựa chọn email và
   MS Teams không hoạt động trên trang này.
-• Bốn môn học kỳ cuối năm 2026 dùng điểm tổng kết nhập sẵn. Chọn năm
-  2026 và “Học kỳ cuối” để xem riêng bốn môn và điểm trung bình học kỳ.
-  Các học phần LAB vẫn tính 40% giữa kỳ và 60% cuối kỳ.
-• Bản in và tệp Excel đều ghi “Điểm tự nhập · Không có giá trị xác nhận”.
+• Bảng điểm có 38 dòng trong bốn học kỳ. Chọn năm 2026 và “Học kỳ cuối”
+  để xem bốn môn ghi “Mô phỏng”. Bấm “Chi tiết” để đối chiếu điểm.
+• Chỉ các môn có điểm và không có dấu * mới được tính vào trung bình
+  theo số tín chỉ. Học kỳ chưa có điểm vẫn hiện kết quả tích lũy trước đó.
+• Bản in và tệp Excel đều ghi “Bảng điểm mô phỏng · Không có giá trị xác nhận”.
 • Các dịch vụ ngoài những màn hình đã lưu chỉ có mục trong menu.
   Chuyển ngôn ngữ thay đổi giao diện, giữ nguyên nội dung thông báo gốc.
