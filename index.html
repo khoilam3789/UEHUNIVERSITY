@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Cổng thông tin Đào tạo · Bản mô phỏng</title>
+  <link rel="icon" href="assets/mainheader.png">
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/siteEmbed.css">
+  <link rel="stylesheet" href="assets/portal.css">
+  <script defer src="assets/notices.js"></script>
+  <script defer src="assets/export.js"></script>
+  <script defer src="assets/marks.js"></script>
+  <script defer src="assets/portal.js"></script>
+</head>
+<body>
+  <noscript>Vui lòng bật JavaScript để chạy bản mô phỏng ngoại tuyến.</noscript>
+  <div class="container body-content" id="portal">
+    <a class="sr-only sr-only-focusable" href="#content" id="skip">Đến nội dung chính</a>
+    <header class="logo-row">
+      <img class="header-logo" src="assets/mainheader.png" alt="UEH University">
+    </header>
+
+    <div class="row menu-custom" id="header">
+      <div class="top-strip">
+        <span id="demo-label">Bản mô phỏng · Dữ liệu mẫu</span>
+        <div class="cus-ueh">
+          <select id="ddlCulture" aria-label="Ngôn ngữ">
+            <option value="vi">Vietnamese</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+      <nav class="navbar navbar-default stylecolor" aria-label="Trình đơn chính">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" aria-controls="menu" aria-expanded="false">
+            <span class="sr-only">Menu</span>
+            <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+          </button>
+        </div>
+        <div id="menu" class="navbar-collapse collapse"></div>
+      </nav>
+    </div>
+
+    <div class="row" id="layout">
+      <aside class="col-md-3 menu-custom-left">
+        <nav id="leftMenu" class="accordion" aria-label="Chức năng"></nav>
+      </aside>
+      <div class="col-md-9 menu-custom-parent">
+        <main class="col-md-12 menu-custom-right" id="content" tabindex="-1">
+          <div class="divmain">
+            <h1 class="bgtitle" id="page-title"></h1>
+            <div id="page"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <footer class="row footer menu-custom2">
+      <div class="col-md-10 col-md-offset-1">
+        <div class="cus-ttcedu-footer"><b>© Copyright 2020 PSC. ĐẠI HỌC UEH</b></div>
+        <div class="cus-ttcedu-footer" id="address"></div>
+        <div class="cus-ttcedu-footer" id="phone"></div>
+        <div class="cus-ttcedu-footer">Email: info@ueh.edu.vn</div>
+        <a id="preview-link" href="login.html"></a>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="modal-header">
+      <button type="button" class="close" data-close aria-label="Đóng">×</button>
+      <h4 id="detail-title"></h4>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+    <div class="modal-footer">
+      <strong id="detail-label"></strong>
+      <button type="button" class="btn btn-default" data-close>Đóng</button>
+    </div>
+  </dialog>
+</body>
+</html>
+
