@@ -25,9 +25,10 @@ Phạm vi
 • Màn hình đăng nhập dựa trên ảnh tham khảo. Các lựa chọn email và
   MS Teams không hoạt động trên trang này.
 • Bảng điểm có 38 dòng trong bốn học kỳ. Chọn năm 2026 và “Học kỳ cuối”
-  để xem bốn môn ghi “Mô phỏng”. Bấm “Chi tiết” để đối chiếu điểm.
+  rồi bấm “Chi tiết” để đối chiếu điểm ban đầu với điểm tự nhập ở bốn môn.
 • Chỉ các môn có điểm và không có dấu * mới được tính vào trung bình
   theo số tín chỉ. Học kỳ chưa có điểm vẫn hiện kết quả tích lũy trước đó.
-• Bản in và tệp Excel đều ghi “Bảng điểm mô phỏng · Không có giá trị xác nhận”.
+• Trên bản in và trong tệp Excel, cột Ghi chú đối chiếu điểm ban đầu
+  với điểm hiển thị theo dạng “6,6 → 9,0”.
 • Các dịch vụ ngoài những màn hình đã lưu chỉ có mục trong menu.
   Chuyển ngôn ngữ thay đổi giao diện, giữ nguyên nội dung thông báo gốc.

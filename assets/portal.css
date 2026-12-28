@@ -79,8 +79,6 @@ body:has(dialog[open]) { overflow: hidden; }
 #detail .close { color: white; opacity: 1; padding: 0 4px; }
 #detail .modal-body { padding: 22px 18px !important; }
 #detail .modal-body > :last-child { margin-bottom: 0; }
-#detail .modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-#detail-label { font-size: 12px; color: #744121; text-align: left; }
 
 /* Results */
 .hr-5 { margin: 5px 0; }
@@ -113,12 +111,10 @@ body:has(dialog[open]) { overflow: hidden; }
 .curriculum .term-row td { font-weight: bold; }
 .detail-btn { padding: 0 5px; }
 .detail-btn:hover { background-color: #e6f6fb; }
-#results .data-caption { padding: 5px 0 8px; color: #774120; font-size: 13px; font-weight: 700; caption-side: top; }
-#results .grade-source { color: #774120; white-space: nowrap; font-size: 12px; font-weight: bold; }
 .grade-note { font-size: 13px; margin-bottom: 4px; }
 .grade-note strong { color: #ac1818; }
 @media screen and (max-width: 699px) {
-  .marks-table, .marks-table tbody, .marks-table caption,
+  .marks-table, .marks-table tbody,
   .marks-table .term-row, .marks-table .summary-row { display: block; min-width: 0; }
   .marks-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .marks-table .term-row td, .marks-table .summary-row td { display: block; border: 0; }
@@ -178,9 +174,8 @@ body:has(dialog[open]) { overflow: hidden; }
   #layout, .container, .menu-custom-parent, .menu-custom-right { width: 100%; margin: 0; display: block; padding: 0; }
   .table-viewport { overflow: visible; }
   .table-viewport table { min-width: 0; width: 100%; }
-  #results .data-caption { font-size: 14px; }
+  #results .grade-source { white-space: nowrap; }
   .marks-table, .curriculum { font-size: 11px; }
-  #results .grade-source { font-size: 10px; }
   #results .term-row, #results .group-row { break-after: avoid; }
   #results .summary-row { break-before: avoid; }
   tr { break-inside: avoid; }

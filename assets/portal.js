@@ -131,10 +131,9 @@ function noticePage() {
   </table>`;
 }
 
-function openDetail(title, html, notice = '') {
+function openDetail(title, html) {
   $('#detail-title').textContent = title;
   $('#detail-body').innerHTML = html;
-  $('#detail-label').textContent = notice;
   $('#detail .close').setAttribute('aria-label', t('Đóng', 'Close'));
   $('#detail .btn').textContent = t('Đóng', 'Close');
   modal.showModal();

@@ -1,7 +1,7 @@
 "use strict";
 
 // Mỗi dòng gồm mã, tên Việt/Anh, số tín chỉ và dữ liệu điểm (nếu có).
-// Giữ riêng điểm trong bảng và điểm mô phỏng để đối chiếu trong phần chi tiết.
+// Giữ riêng điểm ban đầu và điểm tự nhập để đối chiếu trong phần chi tiết.
 const semesters = [
   {
     year: 2025, term: 'HKC', conduct: 57,
@@ -73,7 +73,6 @@ const gradeKey = [
   ['Điểm chuyển đạt', 'Transferred pass', 'P']
 ];
 const filters = {year: '0', term: '0', scale: '10', view: 'student'};
-const gradeNotice = () => t('Bảng điểm mô phỏng · Không có giá trị xác nhận', 'Simulated grades · Unofficial');
 const gradeBands = [[9,'A+',4], [8.5,'A',4], [8,'B+',3.5], [7,'B',3],
   [6.5,'C+',2.5], [5.5,'C',2], [5,'D+',1.5], [4,'D',1], [0,'F',0]];
 
@@ -197,8 +196,12 @@ function semesterSummary(items, cumulative, field, conduct) {
     </td><td class="hidden-print"></td></tr>`;
 }
 
-function courseNote(course) {
-  return course.original ? t('Mô phỏng', 'Simulated') : '';
+function gradeComparison(course) {
+  if (!course.original) return '';
+  const onFourPointScale = filters.view === 'student' && filters.scale === '4';
+  const before = onFourPointScale ? gradeFor(course.original.total).points : course.original.total;
+  const after = onFourPointScale ? course.points : course.total;
+  return `${score(before)} → ${score(after)}`;
 }
 
 function courseRows(semester, courses, curriculum) {
@@ -209,7 +212,7 @@ function courseRows(semester, courses, curriculum) {
       ? `<td></td><td>${score(c.total)}</td><td>${score(c.points)}</td>`
       : `<td>${score(c[field])}</td>`}
     <td>${c.letter}</td><td>${statusIcon(c.passed)}</td>
-    <td class="grade-source">${courseNote(c)}</td>${rowDetail(c, semester)}
+    <td class="grade-source"><span class="visible-print-inline">${gradeComparison(c)}</span></td>${rowDetail(c, semester)}
   </tr>`).join('');
 }
 
@@ -249,7 +252,6 @@ function renderResults() {
   $('#results').innerHTML = visible.length ? `
     <div class="table-viewport" tabindex="0" role="region" aria-label="${t('Bảng điểm', 'Grades')}">
       <table class="table-hover ${curriculum ? 'table table-bordered curriculum' : 'marks-table'}">
-        <caption class="data-caption">${gradeNotice()}</caption>
         <thead>${headings}</thead><tbody>${curriculum ? curriculumRows(visible) : studentRows(visible)}</tbody>
       </table>
     </div>` : `<div class="alert alert-info">${t('Không có học phần trong kỳ đã chọn.', 'No courses match this selection.')}</div>`;
@@ -271,7 +273,7 @@ function showCourse(code, semesterKey) {
   }
   const details = items.length ? `<table class="table table-bordered">
     <thead><tr><th>${t('Thành phần', 'Assessment')}</th>
-      ${original ? `<th>${t('Điểm trong bảng', 'Supplied grade')}</th><th>${t('Điểm mô phỏng', 'Simulated grade')}</th>`
+      ${original ? `<th>${t('Điểm ban đầu', 'Original grade')}</th><th>${t('Điểm hiển thị', 'Displayed grade')}</th>`
         : `<th>${t('Điểm', 'Score')}</th>`}</tr></thead>
     <tbody>${items.map(([part, initial, value]) => `<tr><td>${part}</td>
       ${original ? `<td class="text-center">${initial}</td>` : ''}
@@ -279,8 +281,7 @@ function showCourse(code, semesterKey) {
     </table>` : `<p>${t('Học phần này chưa có điểm.', 'No grade is available yet.')}</p>`;
   openDetail(t('Chi tiết điểm học phần', 'Course results'),
     `<p><b>${course.code} – ${course.name}</b> · ${semester.term} ${semester.year}</p>
-    ${details}${course.conditional ? `<p>${t('* Môn điều kiện, không tính điểm trung bình.', '* Excluded from averages.')}</p>` : ''}`,
-    gradeNotice());
+    ${details}${course.conditional ? `<p>${t('* Môn điều kiện, không tính điểm trung bình.', '* Excluded from averages.')}</p>` : ''}`);
 }
 
 function exportResults() {
@@ -290,7 +291,7 @@ function exportResults() {
     ...columns.map(field => `${t('Điểm','Score')} / ${field === 'total' ? 10 : 4}`), t('Điểm chữ','Grade'), t('Kết quả','Result'), t('Ghi chú','Notes')];
   const rows = matchingSemesters().flatMap(s => s.courses.map(getCourse).map(c =>
     [s.year, s.term, c.code, c.name, c.credits, ...columns.map(key => c[key]), c.letter, statusText(c.passed),
-      c.conditional ? t('Môn điều kiện, không tính vào điểm trung bình', 'Excluded from averages') : courseNote(c)]));
-  downloadWorkbook([header, ...rows], english, gradeNotice());
+      c.conditional ? t('Môn điều kiện, không tính vào điểm trung bình', 'Excluded from averages') : gradeComparison(c)]));
+  downloadWorkbook([header, ...rows], english);
 }
 
