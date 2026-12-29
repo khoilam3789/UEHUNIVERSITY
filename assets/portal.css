@@ -54,7 +54,6 @@ body { margin: 0; }
 .bgtitle { position: relative; margin: 0; }
 
 .footer { margin-top: 10px; color: white; padding: 36px 15px 20px; }
-#preview-link { display: inline-block; margin-top: 8px; color: white; text-decoration: underline; }
 .text-link { color: #337ab7; line-height: inherit; }
 .text-link:hover { color: #23527c; text-decoration: underline; }
 .notice-list .unread { font-weight: bold; }

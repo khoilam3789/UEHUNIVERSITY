@@ -117,8 +117,6 @@ function drawNavigation() {
   $('#address').textContent = t('Trụ sở: 59C Nguyễn Đình Chiểu, Phường Xuân Hòa, TP. Hồ Chí Minh',
     'Address: 59C Nguyễn Đình Chiểu, Xuân Hòa Ward, Ho Chi Minh City');
   $('#phone').textContent = t('Điện thoại: ', 'Telephone: ') + '028 7306 1976';
-  $('#preview-link').href = english ? 'login.html?lang=en' : 'login.html';
-  $('#preview-link').textContent = loginAction;
 }
 
 function noticePage() {
@@ -230,7 +228,7 @@ document.addEventListener('click', event => {
   const data = target.dataset;
   if (target.hasAttribute('data-close') || event.target === modal) {
     modal.close();
-  } else if (target.matches('[data-exit], #preview-link')) {
+  } else if (target.hasAttribute('data-exit')) {
     demoAccount.signOut();
   } else if (target.matches('.navbar-toggle')) {
     setMenu(!$('#menu').classList.contains('in'));
