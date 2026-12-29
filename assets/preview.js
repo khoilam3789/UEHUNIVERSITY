@@ -33,7 +33,7 @@ function renderPreview(en) {
           ${t('để sử dụng các ứng dụng của UEH', 'to access UEH applications')}</p>
 
         <form id="demo-login" autocomplete="off" aria-describedby="demo-notice">
-          <p class="ap-note" id="demo-notice"><strong>${t('Bản mô phỏng. Không nhập mật khẩu thật.', 'Simulation. Do not enter a real password.')}</strong><br>
+          <p class="ap-note" id="demo-notice"><strong>${t('DÀNH CHO NGƯỜI HỌC UEH', '')}</strong><br>
             ${t('Chỉ dùng tài khoản mẫu. Trang này không kết nối với UEH.', 'Use a demo account only. This page does not connect to UEH.')}</p>
           <label class="ap-field">
             <span>${t('Tài khoản', 'Account')}</span>
