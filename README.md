@@ -1,6 +1,6 @@
 # Cổng thông tin Đào tạo
 
-Đây là bản demo chạy trong trình duyệt. Chỉ dùng tài khoản mẫu, không nhập mật khẩu thật. Điểm do người dùng tự nhập.
+Đây là bản demo chạy trong trình duyệt. Chỉ dùng tài khoản mẫu, không nhập mật khẩu thật. Bảng điểm là bản lưu tĩnh, không tự cập nhật từ UEH.
 
 ## Cách sử dụng
 
@@ -18,7 +18,7 @@ Hồ sơ dùng [assets/student-data.js](assets/student-data.js) và [ảnh thẻ
 
 Trình duyệt đối chiếu tài khoản và mật khẩu mẫu với giá trị băm trong [assets/mock-data.js](assets/mock-data.js) bằng Web Crypto. Trang không gửi thông tin đăng nhập qua mạng. Khi đăng nhập thành công, trang chỉ lưu bốn số cuối của tài khoản trong `sessionStorage` để hiển thị trong menu. Chọn **Thoát** để xóa trạng thái này. Cả hai chế độ đều xem được cùng dữ liệu công khai. Đăng nhập demo không bảo vệ quyền truy cập.
 
-[Bảng điểm](index.html#ket-qua-hoc-tap) gồm 38 dòng trong bốn học kỳ, độc lập với hồ sơ sinh viên. Chọn **Chi tiết** để xem điểm thành phần và trọng số đã có. Các ô chưa có dữ liệu được để trống. Ở bốn môn có điểm tự nhập trong HKC 2026, mở **Đối chiếu điểm** bên dưới bảng thành phần để so sánh điểm ban đầu với điểm đang hiển thị.
+[Bảng điểm](index.html#ket-qua-hoc-tap) gồm 38 dòng trong bốn học kỳ, độc lập với hồ sơ sinh viên. Chọn **Chi tiết** để xem điểm thành phần và trọng số đã có. Các ô chưa có dữ liệu được để trống.
 
 Điểm trung bình tính theo số tín chỉ của các môn đã có điểm, trừ môn điều kiện có dấu `*`. Khi lọc học kỳ, điểm tích lũy vẫn tính cả các kỳ trước. Các dịch vụ cần kết nối với trường chỉ có tên trong menu.
 
