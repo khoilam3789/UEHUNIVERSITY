@@ -28,20 +28,21 @@ function renderPreview(en) {
         <div class="ap-main">
           <div class="ap-campus" role="img" aria-label="${t('Khuôn viên UEH nhìn từ trên cao', 'Aerial view of the UEH campus')}"></div>
           <div class="ap-panel">
-        <h1>${t('Đăng nhập bản demo', 'Demo sign-in')}</h1>
-        <p class="ap-note">${t('Không nhập mật khẩu thật.', 'Do not enter a real password.')}</p>
+        <h1>${t('Xác minh tài khoản UEH', 'UEH account verification')}</h1>
+        <p class="ap-note"><strong>${t('DÀNH CHO NGƯỜI HỌC UEH', 'FOR UEH STUDENTS')}</strong><br>
+          ${t('để sử dụng các ứng dụng của UEH', 'to access UEH applications')}</p>
 
         <form id="demo-login" autocomplete="off">
           <label class="ap-field">
-            <span>${t('Tài khoản mẫu', 'Demo account')}</span>
+            <span>${t('Tài khoản mẫu', 'Sample account')}</span>
             <input id="demo-user" type="text" inputmode="numeric" autocomplete="off" required>
           </label>
           <label class="ap-field">
-            <span>${t('Mật khẩu mẫu', 'Demo password')}</span>
+            <span>${t('Mật khẩu mẫu', 'Sample password')}</span>
             <input id="demo-password" type="password" inputmode="numeric" autocomplete="off" required>
           </label>
           <p class="ap-error" role="alert"></p>
-          <button class="ap-enter" type="submit">${t('Đăng nhập demo', 'Sign in to demo')}</button>
+          <button class="ap-enter" type="submit">${t('Đăng nhập', 'Sign in')}</button>
         </form>
         <a class="ap-guest" href="index.html${en ? '?lang=en' : ''}">${t('Tiếp tục với tư cách khách', 'Continue as guest')}</a>
 
@@ -85,7 +86,7 @@ async function submitDemo(event) {
     // Ignore a pending result after the user changes language or leaves the form.
     if (!form.isConnected || !button.disabled) return;
     if (!valid) {
-      error.textContent = en ? 'Incorrect demo account or password.' : 'Tài khoản hoặc mật khẩu mẫu không đúng.';
+      error.textContent = en ? 'Incorrect sample account or password.' : 'Tài khoản hoặc mật khẩu mẫu không đúng.';
       password.focus();
       return;
     }
@@ -93,8 +94,8 @@ async function submitDemo(event) {
     location.assign(document.querySelector('.ap-guest').href);
   } catch {
     error.textContent = en
-      ? 'Demo sign-in requires a secure context and browser storage. You can continue as a guest.'
-      : 'Đăng nhập demo cần kết nối an toàn hoặc tệp cục bộ và quyền lưu phiên. Bạn có thể vào với tư cách khách.';
+      ? 'Sign-in requires a secure context and browser storage. You can continue as a guest.'
+      : 'Đăng nhập cần kết nối an toàn hoặc tệp cục bộ và quyền lưu phiên. Bạn có thể vào với tư cách khách.';
   } finally {
     button.disabled = false;
   }
@@ -102,7 +103,7 @@ async function submitDemo(event) {
 
 function showLogin(english) {
   document.documentElement.lang = english ? 'en' : 'vi';
-  document.title = english ? 'Demo sign-in' : 'Đăng nhập bản demo';
+  document.title = english ? 'UEH account verification (simulation)' : 'Xác minh tài khoản UEH (mô phỏng)';
   document.getElementById('preview').innerHTML = renderPreview(english);
   document.getElementById('demo-login').addEventListener('submit', submitDemo);
 }
