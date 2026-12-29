@@ -1,6 +1,6 @@
 'use strict';
 
-// Dữ liệu mẫu hiển thị cho cả khách và tài khoản demo.
+// Dữ liệu tĩnh của trang thông tin cá nhân.
 const demoStudent = {
   id: '31251023200',
   fullName: 'Nguyễn Gia Huy',

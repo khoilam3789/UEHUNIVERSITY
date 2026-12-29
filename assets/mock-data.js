@@ -1,7 +1,7 @@
 'use strict';
 
-// One offline demo account. The verifier covers the account and password together.
-const demoAccount = {
+// One offline account. The verifier covers the account and password together.
+const portalAccount = {
   salt: 't3NQGYG4rCJ+J4bH+KBOSg==',
   verifier: '/miUkVdXCe5VxAqgDHlhML99blaX9PRVMLGdPYyxK/A=',
   sessionKey: 'portal.demo.lastFour',

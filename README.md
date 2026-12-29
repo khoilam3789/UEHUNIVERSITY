@@ -1,12 +1,12 @@
 # Cổng thông tin Đào tạo
 
-Đây là bản demo chạy trong trình duyệt. Chỉ dùng tài khoản mẫu, không nhập mật khẩu thật. Bảng điểm là bản lưu tĩnh, không tự cập nhật từ UEH.
+Trang hoạt động độc lập với UEH. Hãy dùng tài khoản riêng của trang, không nhập mật khẩu của trường. Bảng điểm là bản lưu tĩnh, không tự cập nhật từ UEH.
 
 ## Cách sử dụng
 
-Mở [login.html](login.html) để đăng nhập bản demo hoặc chọn **Tiếp tục với tư cách khách**. Có thể mở thẳng [index.html](index.html) để xem thông báo. Không cần cài đặt thư viện hay chạy máy chủ.
+Mở [login.html](login.html), nhập tài khoản và mật khẩu rồi chọn **Đăng nhập**. Khi bạn mở liên kết tới hồ sơ hoặc bảng điểm lúc chưa đăng nhập, trang sẽ đưa bạn trở lại đúng mục sau khi đăng nhập. Chọn **Thoát** trong menu tài khoản để kết thúc phiên.
 
-- Chọn **Trang cá nhân → Thông tin cá nhân** để xem [hồ sơ mẫu](index.html#thong-tin-ca-nhan). Nút **Cập nhật thông tin cá nhân** cho phép sửa thông tin liên lạc đến khi tải lại trang.
+- Chọn **Trang cá nhân → Thông tin cá nhân** để xem [hồ sơ](index.html#thong-tin-ca-nhan). Nút **Cập nhật thông tin cá nhân** cho phép sửa thông tin liên lạc đến khi tải lại trang.
 - Menu **Tra cứu thông tin → Kết quả học tập** có hai chế độ xem, bộ lọc năm học, học kỳ và hệ điểm.
 - Nút **Chi tiết** mở điểm thành phần của từng học phần.
 - Có thể in hoặc tải tệp Excel ngay trong trình duyệt.
@@ -14,9 +14,9 @@ Mở [login.html](login.html) để đăng nhập bản demo hoặc chọn **Ti�
 
 ## Dữ liệu và tài nguyên
 
-Hồ sơ dùng [assets/student-data.js](assets/student-data.js) và [ảnh thẻ](assets/student-portrait.png) đi kèm. Khi đưa web lên mạng, mọi người truy cập đều có thể xem toàn bộ hồ sơ, kể cả khách. Hãy kiểm tra dữ liệu trước khi chia sẻ.
+Hồ sơ dùng [assets/student-data.js](assets/student-data.js) và [ảnh thẻ](assets/student-portrait.png) đi kèm. Đăng nhập chỉ kiểm soát giao diện. Khi đưa trang lên mạng, các tệp tĩnh vẫn công khai. Hãy kiểm tra dữ liệu trước khi chia sẻ.
 
-Trình duyệt đối chiếu tài khoản và mật khẩu mẫu với giá trị băm trong [assets/mock-data.js](assets/mock-data.js) bằng Web Crypto. Trang không gửi thông tin đăng nhập qua mạng. Khi đăng nhập thành công, trang chỉ lưu bốn số cuối của tài khoản trong `sessionStorage` để hiển thị trong menu. Chọn **Thoát** để xóa trạng thái này. Cả hai chế độ đều xem được cùng dữ liệu công khai. Đăng nhập demo không bảo vệ quyền truy cập.
+Trình duyệt đối chiếu tài khoản và mật khẩu với giá trị băm trong [assets/mock-data.js](assets/mock-data.js) bằng Web Crypto. Trang không gửi thông tin đăng nhập qua mạng. Khi đăng nhập thành công, trang chỉ lưu bốn số cuối của tài khoản trong `sessionStorage` để hiển thị trong menu.
 
 [Bảng điểm](index.html#ket-qua-hoc-tap) gồm 38 dòng trong bốn học kỳ, độc lập với hồ sơ sinh viên. Chọn **Chi tiết** để xem điểm thành phần và trọng số đã có. Các ô chưa có dữ liệu được để trống.
 

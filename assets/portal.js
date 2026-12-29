@@ -56,19 +56,17 @@ function currentRoute() {
 }
 const unreadCount = () => notices.filter(n => !n.read).length;
 
+const loginUrl = () => english ? 'login.html?lang=en' : 'login.html';
+
 function menuLink(id, name) {
-  if (id === 'xac-minh') return `<a data-exit href="login.html${english ? '?lang=en' : ''}">${name}</a>`;
   return available.has(id)
     ? `<a href="#${id}" data-route="${id}">${name}</a>`
     : `<a href="#${id}" data-info="${id}">${name}</a>`;
 }
 
 function drawNavigation() {
-  const maskedId = demoAccount.maskedId;
   const isProfile = currentRoute() === 'thong-tin-ca-nhan';
-  const accountName = isProfile ? studentProfile.accountName : (maskedId ? 'Demo · ' + maskedId : t('Khách', 'Guest'));
-  const signIn = isProfile ? t('Đăng nhập', 'Sign in') : t('Đăng nhập demo', 'Demo sign-in');
-  const loginAction = maskedId ? t('Thoát', 'Sign out') : signIn;
+  const accountName = isProfile ? studentProfile.accountName : portalAccount.maskedId;
   const topLinks = [
     ['thong-bao', 'Trang chủ', 'Home'],
     ['chuong-trinh', 'Ngành - Chương trình đào tạo', 'Majors and study programmes'],
@@ -87,7 +85,7 @@ function drawNavigation() {
         <li>${menuLink('thong-tin-ca-nhan', t('Thông tin','Information'))}</li>
         <li>${menuLink('DoiMatKhau', t('Đổi mật khẩu','Change password'))}</li>
         <li class="divider"></li>
-        <li>${menuLink('xac-minh', loginAction)}</li>
+        <li><a data-exit href="${loginUrl()}">${t('Thoát', 'Sign out')}</a></li>
       </ul>
     </li></ul>`;
 
@@ -214,6 +212,11 @@ function drawPage(navigate = false) {
 }
 
 function onNavigate() {
+  if (!portalAccount.maskedId) {
+    location.replace(loginUrl() + location.hash);
+    return;
+  }
+  $('#portal').hidden = false;
   const route = currentRoute();
   filters.view = route === 'chuong-trinh' ? 'curriculum' : 'student';
   setMenu(false);
@@ -229,7 +232,9 @@ document.addEventListener('click', event => {
   if (target.hasAttribute('data-close') || event.target === modal) {
     modal.close();
   } else if (target.hasAttribute('data-exit')) {
-    demoAccount.signOut();
+    event.preventDefault();
+    portalAccount.signOut();
+    location.replace(target.href);
   } else if (target.matches('.navbar-toggle')) {
     setMenu(!$('#menu').classList.contains('in'));
   } else if (target.id === 'account') {
@@ -284,11 +289,12 @@ document.addEventListener('keydown', event => {
   }
 });
 window.addEventListener('hashchange', onNavigate);
+window.addEventListener('pagehide', () => {
+  if (modal.open) modal.close();
+  $('#portal').hidden = true;
+});
 window.addEventListener('pageshow', event => {
-  if (event.persisted) {
-    if (modal.open) modal.close();
-    drawNavigation();
-  }
+  if (event.persisted) onNavigate();
 });
 onNavigate();
 

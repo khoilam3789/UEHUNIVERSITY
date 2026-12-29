@@ -1,8 +1,7 @@
 body { margin: 0; }
 * { box-sizing: border-box; }
-button, a { cursor: pointer; }
-a { text-decoration: none; }
-button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offset: 2px; }
+button { cursor: pointer; }
+button:focus-visible { outline: 3px solid #1767e8; outline-offset: 2px; }
 .auth-preview {
   min-height: 100vh;
   min-height: 100svh;
@@ -25,7 +24,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
   justify-content: space-between;
 }
 
-.auth-preview .ap-header img { margin-left: -2px; }
+.auth-preview .ap-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #005f69;
+  font-size: 17px;
+  font-weight: 650;
+}
 .auth-preview .ap-languages { display: flex; gap: 3px; }
 .auth-preview .ap-languages button {
   display: grid;
@@ -44,12 +50,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
 .auth-preview .ap-languages svg { width: 29px; pointer-events: none; }
 
 .auth-preview h1 {
-  margin: 6px 0 4px;
-  font-size: clamp(19px, 5.8vw, 23px);
+  margin: clamp(32px, 9vh, 80px) 0 8px;
+  font-size: 26px;
   font-weight: 650;
   line-height: 1.3;
 }
-.auth-preview .ap-note { color: #654012; margin: 1px 0 14px; text-wrap: balance; }
+.auth-preview .ap-note { color: #465960; margin: 0 0 22px; text-wrap: balance; }
 
 .auth-preview .ap-field {
   display: flex;
@@ -60,7 +66,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
   min-height: 52px;
   padding: 5px 11px;
   border: 1px solid #c6cfd2;
-  margin-bottom: 7px;
+  margin-bottom: 12px;
   cursor: text;
 }
 .auth-preview .ap-field:focus-within { outline: 2px solid #005f69; }
@@ -76,54 +82,20 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
 }
 .auth-preview .ap-error { color: #ac2319; margin: 0; text-align: left; }
 
-.auth-preview .ap-enter,
-.auth-preview .ap-method {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 43px;
+.auth-preview .ap-enter {
+  min-height: 46px;
   border-radius: 9px;
   font-size: 15px;
   color: white;
-}
-.auth-preview .ap-enter {
   width: 100%;
   border: 0;
-  margin-top: 14px;
+  margin-top: 8px;
   background: #247177;
   font-weight: 600;
-  text-decoration: none;
 }
 .auth-preview .ap-enter:hover,
 .auth-preview .ap-enter:focus { background: #005f69; }
 .auth-preview .ap-enter:disabled { opacity: .7; cursor: wait; }
-.auth-preview .ap-guest { display: inline-block; padding: 10px 0 2px; color: #005f69; text-decoration: underline; }
-.auth-preview .ap-divider {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 11px;
-  color: #626e75;
-  text-transform: uppercase;
-  margin: 10px 0;
-}
-.auth-preview .ap-divider::before,
-.auth-preview .ap-divider::after { content: ""; flex: 1; background: #e3e7e8; height: 1px; }
-.auth-preview .ap-method svg {
-  width: 25px;
-  height: 25px;
-  padding: 2px;
-  background: white;
-  border-radius: 4px;
-  fill: none;
-  stroke-width: 1.8;
-  stroke: currentColor;
-}
-.auth-preview .ap-email { background: #d53e2d; }
-.auth-preview .ap-email svg { color: #d53e2d; }
-.auth-preview .ap-teams { background: #5d60c5; margin-top: 10px; }
-.auth-preview .ap-teams svg { color: #5d60c5; }
 
 @media (min-width: 768px) {
   .auth-preview .ap-content { padding-top: clamp(28px, 10vh, 112px); }
@@ -143,11 +115,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
   .auth-preview .ap-header {
     min-height: var(--logo);
     margin-bottom: var(--space);
-  }
-  .auth-preview .ap-header img {
-    height: var(--logo);
-    width: auto;
-    margin: 0;
   }
   .auth-preview .ap-main {
     display: grid;
@@ -176,8 +143,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
     font-size: clamp(28px, 2.08vw, 40px);
     font-weight: 600;
   }
-  .auth-preview .ap-note { font-size: clamp(15px, 1vw, 19px); margin: 4px 0 20px; }
-  .auth-preview .ap-field, .auth-preview .ap-method, .auth-preview .ap-enter {
+  .auth-preview .ap-note { font-size: clamp(15px, 1vw, 19px); margin: 4px 0 24px; }
+  .auth-preview .ap-field, .auth-preview .ap-enter {
     font-size: clamp(16px, 1.05vw, 20px);
     border-radius: 12px;
     min-height: clamp(46px, 3vw, 57px);
@@ -185,8 +152,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
   .auth-preview .ap-field {
     min-height: clamp(56px, 3.8vw, 73px);
     padding: 0 16px;
-    margin-bottom: 10px;
   }
   .auth-preview .ap-field span { font-size: clamp(13px, .86vw, 16px); }
-  .auth-preview .ap-divider { font-size: clamp(12px, .75vw, 14px); margin: 15px 0; }
 }
