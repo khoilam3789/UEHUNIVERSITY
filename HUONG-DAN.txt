@@ -4,8 +4,8 @@ Cách chạy
 
 1. Giải nén toàn bộ thư mục. Giữ thư mục assets cùng cấp với hai tệp HTML.
 2. Mở login.html bằng Chrome hoặc Edge. Nhập tài khoản và mật khẩu mẫu,
-   chọn “Đăng nhập demo”. Không dùng mật khẩu thật.
-   Có thể chọn “Tiếp tục với tư cách khách” hoặc mở thẳng index.html.
+   chọn “Đăng nhập”. Không dùng mật khẩu thật.
+   Có thể mở thẳng index.html để xem thông báo.
 3. Chọn “Trang cá nhân” → “Thông tin cá nhân” để xem hồ sơ và ảnh thẻ.
    Các thay đổi thông tin liên lạc chỉ có hiệu lực đến khi tải lại trang.
 4. Chọn “Tra cứu thông tin” → “Kết quả học tập”. Thử lọc năm học, học kỳ,

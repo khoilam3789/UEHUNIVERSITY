@@ -4,7 +4,7 @@
 
 ## Cách sử dụng
 
-Mở [login.html](login.html) để đăng nhập bản demo hoặc chọn **Tiếp tục với tư cách khách**. Có thể mở thẳng [index.html](index.html) để xem thông báo. Không cần cài đặt thư viện hay chạy máy chủ.
+Mở [login.html](login.html) để đăng nhập bằng tài khoản mẫu. Có thể mở thẳng [index.html](index.html) để xem thông báo. Không cần cài đặt thư viện hay chạy máy chủ.
 
 - Chọn **Trang cá nhân → Thông tin cá nhân** để xem [hồ sơ mẫu](index.html#thong-tin-ca-nhan). Nút **Cập nhật thông tin cá nhân** cho phép sửa thông tin liên lạc đến khi tải lại trang.
 - Menu **Tra cứu thông tin → Kết quả học tập** có hai chế độ xem, bộ lọc năm học, học kỳ và hệ điểm.

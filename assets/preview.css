@@ -1,8 +1,7 @@
 body { margin: 0; }
 * { box-sizing: border-box; }
-button, a { cursor: pointer; }
-a { text-decoration: none; }
-button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offset: 2px; }
+button { cursor: pointer; }
+button:focus-visible { outline: 3px solid #1767e8; outline-offset: 2px; }
 .auth-preview {
   min-height: 100vh;
   min-height: 100svh;
@@ -98,7 +97,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #1767e8; outline-offs
 .auth-preview .ap-enter:hover,
 .auth-preview .ap-enter:focus { background: #005f69; }
 .auth-preview .ap-enter:disabled { opacity: .7; cursor: wait; }
-.auth-preview .ap-guest { display: inline-block; padding: 10px 0 2px; color: #005f69; text-decoration: underline; }
 .auth-preview .ap-divider {
   display: flex;
   gap: 10px;
