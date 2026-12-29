@@ -29,10 +29,12 @@ function renderPreview(en) {
           <div class="ap-campus" role="img" aria-label="${t('Khuôn viên UEH nhìn từ trên cao', 'Aerial view of the UEH campus')}"></div>
           <div class="ap-panel">
         <h1>${t('Xác minh tài khoản UEH', 'UEH account verification')}</h1>
-        <p class="ap-note"><strong>${t('Bản mô phỏng. Không nhập mật khẩu thật.', 'Simulation. Do not enter a real password.')}</strong><br>
-          ${t('Chỉ dùng tài khoản mẫu. Trang này không kết nối với UEH.', 'Use a demo account only. This page does not connect to UEH.')}</p>
+        <p class="ap-note"><strong>${t('DÀNH CHO NGƯỜI HỌC UEH', 'FOR UEH STUDENTS')}</strong><br>
+          ${t('để sử dụng các ứng dụng của UEH', 'to access UEH applications')}</p>
 
-        <form id="demo-login" autocomplete="off">
+        <form id="demo-login" autocomplete="off" aria-describedby="demo-notice">
+          <p class="ap-note" id="demo-notice"><strong>${t('Bản mô phỏng. Không nhập mật khẩu thật.', 'Simulation. Do not enter a real password.')}</strong><br>
+            ${t('Chỉ dùng tài khoản mẫu. Trang này không kết nối với UEH.', 'Use a demo account only. This page does not connect to UEH.')}</p>
           <label class="ap-field">
             <span>${t('Tài khoản', 'Account')}</span>
             <input id="demo-user" type="text" inputmode="numeric" autocomplete="off" required>
