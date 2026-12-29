@@ -6,7 +6,6 @@ function renderPreview(en) {
       <div class="ap-content">
         <div class="ap-header">
           <img src="assets/mainheader.png" width="69" height="45" alt="UEH University">
-          <span class="ap-demo">${t('Mô phỏng', 'Demo')}</span>
           <div class="ap-languages" role="group" aria-label="${t('Ngôn ngữ', 'Language')}">
             <button type="button" data-language="vi" aria-pressed="${!en}" aria-label="Tiếng Việt" title="Tiếng Việt">
               <svg viewBox="0 0 30 20" aria-hidden="true">
