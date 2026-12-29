@@ -36,7 +36,7 @@ const semesters = [
   {
     year: 2026, term: 'HKC',
     courses: [
-      ['ACC507204', 'Kế toán tài chính căn bản', 'Fundamentals of Financial Accounting', 3, {total: 9.0, midWeight: 50, mid: '3.10', end: '10.00'}],
+      ['ACC507204', 'Kế toán tài chính căn bản', 'Fundamentals of Financial Accounting', 3, {total: 9.0, midWeight: 50, mid: '8.00', end: '10.00'}],
       ['ACC507205', 'Thông tin chi phí phục vụ ra quyết định', 'Cost Information for Decision Making', 3, {total: 9.3, midWeight: 50, mid: '8.50', end: '10.00'}],
       ['ADM535021', 'Sinh hoạt lớp hk3.1[4]', 'Class meeting hk3.1[4]', 0, {conditional: true}],
       ['ENG513198', 'Tiếng Anh lĩnh vực Kinh doanh (HP2)', 'Business English (Part 2)', 3],
