@@ -6,6 +6,7 @@ function renderPreview(en) {
       <div class="ap-content">
         <div class="ap-header">
           <img src="assets/mainheader.png" width="69" height="45" alt="UEH University">
+          <span class="ap-demo">${t('Mô phỏng', 'Demo')}</span>
           <div class="ap-languages" role="group" aria-label="${t('Ngôn ngữ', 'Language')}">
             <button type="button" data-language="vi" aria-pressed="${!en}" aria-label="Tiếng Việt" title="Tiếng Việt">
               <svg viewBox="0 0 30 20" aria-hidden="true">
@@ -29,9 +30,8 @@ function renderPreview(en) {
           <div class="ap-campus" role="img" aria-label="${t('Khuôn viên UEH nhìn từ trên cao', 'Aerial view of the UEH campus')}"></div>
           <div class="ap-panel">
         <h1>${t('Xác minh tài khoản UEH', 'UEH account verification')}</h1>
-        <p class="ap-note"><strong>${t('DÀNH CHO NGƯỜI HỌC UEH', 'FOR UEH STUDENTS')}</strong><br>
-          ${t('để sử dụng các ứng dụng của UEH', 'to access UEH applications')}<br>
-          <small>${t('Bản mô phỏng. Không nhập mật khẩu thật.', 'Simulation. Do not enter a real password.')}</small></p>
+        <p class="ap-note"><strong>${t('Bản mô phỏng. Không nhập mật khẩu thật.', 'Simulation. Do not enter a real password.')}</strong><br>
+          ${t('Chỉ dùng tài khoản mẫu. Trang này không kết nối với UEH.', 'Use a demo account only. This page does not connect to UEH.')}</p>
 
         <form id="demo-login" autocomplete="off">
           <label class="ap-field">
@@ -40,13 +40,14 @@ function renderPreview(en) {
           </label>
           <label class="ap-field">
             <span>${t('Mật khẩu', 'Password')}</span>
-            <input id="demo-password" type="password" inputmode="numeric" autocomplete="off" required>
+            <input id="demo-password" type="password" inputmode="numeric" autocomplete="off"
+              placeholder="${t('', '')}" required>
           </label>
           <p class="ap-error" role="alert"></p>
           <button class="ap-enter" type="submit">${t('Đăng nhập', 'Sign in')}</button>
         </form>
 
-        <p class="ap-divider">${t('Hình thức đăng nhập không khả dụng', 'Unavailable sign-in options')}</p>
+        <p class="ap-divider">${t('Hình thức đăng nhập khả dụng', 'Unavailable sign-in options')}</p>
         <div class="ap-method ap-email">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2" y="5" width="20" height="14" rx="2"/>
@@ -103,7 +104,7 @@ async function submitDemo(event) {
 
 function showLogin(english) {
   document.documentElement.lang = english ? 'en' : 'vi';
-  document.title = english ? 'UEH account verification (simulation)' : 'Xác minh tài khoản UEH (mô phỏng)';
+  document.title = english ? 'UEH account verification (simulation)' : 'Xác minh tài khoản UEH';
   document.getElementById('preview').innerHTML = renderPreview(english);
   document.getElementById('demo-login').addEventListener('submit', submitDemo);
 }

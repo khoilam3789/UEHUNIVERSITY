@@ -66,8 +66,8 @@ function menuLink(id, name) {
 function drawNavigation() {
   const maskedId = demoAccount.maskedId;
   const isProfile = currentRoute() === 'thong-tin-ca-nhan';
-  const accountName = isProfile ? studentProfile.accountName : (maskedId ? 'Demo · ' + maskedId : t('Khách', 'Guest'));
-  const signIn = isProfile ? t('Đăng nhập', 'Sign in') : t('Đăng nhập demo', 'Demo sign-in');
+  const accountName = isProfile ? studentProfile.accountName : (maskedId ? ' · ' + maskedId : t('Khách', 'Guest'));
+  const signIn = isProfile ? t('Đăng nhập', 'Sign in') : t('Đăng nhập', ' sign-in');
   const loginAction = maskedId ? t('Thoát', 'Sign out') : signIn;
   const topLinks = [
     ['thong-bao', 'Trang chủ', 'Home'],

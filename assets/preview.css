@@ -25,6 +25,16 @@ button:focus-visible { outline: 3px solid #1767e8; outline-offset: 2px; }
 }
 
 .auth-preview .ap-header img { margin-left: -2px; }
+.auth-preview .ap-demo {
+  margin: 0 auto 0 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #ffedc2;
+  color: #654012;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
 .auth-preview .ap-languages { display: flex; gap: 3px; }
 .auth-preview .ap-languages button {
   display: grid;
@@ -73,6 +83,7 @@ button:focus-visible { outline: 3px solid #1767e8; outline-offset: 2px; }
   font-size: max(16px, 1em);
   color: inherit;
 }
+.auth-preview .ap-field input::placeholder { color: #526169; opacity: 1; }
 .auth-preview .ap-error { color: #ac2319; margin: 0; text-align: left; }
 
 .auth-preview .ap-enter,
