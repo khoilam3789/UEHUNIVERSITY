@@ -1,27 +1,29 @@
-CỔNG THÔNG TIN ĐÀO TẠO
+CỔNG THÔNG TIN ĐÀO TẠO · BẢN DEMO
 
 Cách chạy
 
 1. Giải nén toàn bộ thư mục. Giữ thư mục assets cùng cấp với hai tệp HTML.
-2. Mở login.html bằng Chrome hoặc Edge. Nhập tài khoản riêng của trang
-   và chọn “Đăng nhập”. Không dùng mật khẩu UEH. Nếu mở liên kết đến
-   hồ sơ hoặc bảng điểm, bạn sẽ trở lại đúng mục sau khi đăng nhập.
+2. Mở login.html bằng Chrome hoặc Edge. Nhập tài khoản và mật khẩu mẫu,
+   chọn “Đăng nhập demo”. Không dùng mật khẩu thật.
+   Có thể chọn “Tiếp tục với tư cách khách” hoặc mở thẳng index.html.
 3. Chọn “Trang cá nhân” → “Thông tin cá nhân” để xem hồ sơ và ảnh thẻ.
    Các thay đổi thông tin liên lạc chỉ có hiệu lực đến khi tải lại trang.
 4. Chọn “Tra cứu thông tin” → “Kết quả học tập”. Thử lọc năm học, học kỳ,
    hệ điểm, chuyển chế độ xem và bấm biểu tượng ở cột “Chi tiết”.
 5. Trên điện thoại, chế độ “Xem điểm SV” hiển thị tên môn và điểm cùng lúc.
    Ở chế độ “Xem điểm theo CTĐT”, cuộn ngang để xem các cột bên phải.
-   Chọn “Thoát” trong menu tài khoản để kết thúc phiên.
+   Nếu đã đăng nhập demo, chọn “Thoát” trong menu tài khoản để kết thúc phiên.
 
 Phạm vi
 
-• Trình duyệt kiểm tra tài khoản ngay trên máy, không gửi mật khẩu qua mạng.
+• Trình duyệt kiểm tra tài khoản mẫu ngay trên máy, không gửi mật khẩu qua mạng.
   Tab chỉ lưu bốn số cuối của tài khoản cho đến khi bạn thoát hoặc đóng tab.
-  Đăng nhập chỉ kiểm soát giao diện. Các tệp hồ sơ và ảnh thẻ vẫn công khai.
+  Khách và tài khoản mẫu đều xem được toàn bộ hồ sơ và ảnh thẻ.
 • Bố cục, ảnh, phông biểu tượng và tiêu đề thông báo dựa trên tài nguyên
   trang student.ueh.edu.vn và bản HTML đã lưu. Danh sách thông báo chỉ
   có tiêu đề, ngày gửi và trạng thái đã đọc. Tên người gửi đã được ẩn.
+• Màn hình đăng nhập dựa trên ảnh tham khảo. Các lựa chọn email và
+  MS Teams không hoạt động trên trang này.
 • Bảng điểm có 38 dòng trong bốn học kỳ. Bấm “Chi tiết” để xem điểm
   thành phần, trọng số và các lần thi. Ô trống là dữ liệu chưa có.
 • Chỉ các môn có điểm và không có dấu * mới được tính vào trung bình
